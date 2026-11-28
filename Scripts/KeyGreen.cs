@@ -7,8 +7,8 @@ public partial class KeyGreen : Area2D
 	public override void _Ready()
     {
         var global = GetNode<Global>("/root/Global");
-        global.Inventory.TryAdd("KeyGreen", false);
-        if (global.Inventory["KeyGreen"])
+        global.RemoveOnMap.TryAdd("KeyGreen", false);
+        if (global.RemoveOnMap["KeyGreen"])
         {
             this.Visible = false;
             this.ProcessMode = ProcessModeEnum.Disabled;
@@ -26,9 +26,9 @@ public partial class KeyGreen : Area2D
         {
             if (obj.Name == "Player" || obj.Name == "PlayerTopDown")
             {
-
                 var global = GetNode<Global>("/root/Global");
-                global.Inventory["KeyGreen"] = true;
+                global.Inventory["KeyGreen"].add();
+                global.RemoveOnMap["KeyGreen"] = true;
                 AnimationPlayer anim = this.GetNode<AnimationPlayer>("AnimationPlayer");
                 anim.Play("KeyPickup");
             }

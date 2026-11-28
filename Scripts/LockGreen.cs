@@ -31,9 +31,9 @@ public partial class LockGreen : StaticBody2D
 			{
 
 				var global = GetNode<Global>("/root/Global");
-				global.Inventory.TryAdd("KeyGreen", false);
-				if (global.Inventory["KeyGreen"])
+				if (global.Inventory["KeyGreen"].getAmount() == 1)
                 {
+					global.Inventory["KeyGreen"].remove();
 					UnlockDoor();
                 }
 			}

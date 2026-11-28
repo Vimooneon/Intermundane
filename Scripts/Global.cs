@@ -18,7 +18,7 @@ public partial class Global : Node
 
     public Node CurrentScene { get; set; }
 
-    public Dictionary<string, bool> Inventory = new Dictionary<string, bool>();
+    public Dictionary<string, Item> Inventory = new Dictionary<string, Item>();
 
     public Dictionary<string, bool> RemoveOnMap = new Dictionary<string, bool>();
 
@@ -31,6 +31,7 @@ public partial class Global : Node
         InitFader();
         InitHP();
         InitAttack();
+        InitInventory();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -228,5 +229,12 @@ public partial class Global : Node
             return playerTD;
         }
         return null;
+    }
+
+    private void InitInventory()
+    {
+        Item key = new Item(false, "KeyGreen", "Opens the green lock", 0);
+        Inventory["KeyGreen"] = key;
+
     }
 }
