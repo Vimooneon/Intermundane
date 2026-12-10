@@ -1,19 +1,14 @@
-
 public class Item
 {
-    public bool consumable;
     public string name;
     public string description;
-    public int effectStrength;
-    private int amount;
+    protected int amount;
 
-    public Item (bool consumable, string name, string description, int effectStrength)
+    public Item (string name, string description)
     {
-        this.consumable = consumable;
         this.name = name;
         this.description = description;
-        this.effectStrength = effectStrength;
-        this.amount = 0;
+        amount = 0;
     }
 
     public void setAmount(int amount)
@@ -31,8 +26,12 @@ public class Item
         amount++;
     }
 
-    public void remove()
+    public bool remove()
     {
-        amount--;
+        if (amount>0){
+            amount--;
+            return true;
+        }
+        return false;
     }
 }

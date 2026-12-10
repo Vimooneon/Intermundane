@@ -1,9 +1,8 @@
 [gd_scene format=4 uid="uid://dnkkfiqbknic7"]
 
 [ext_resource type="Texture2D" uid="uid://dlo3lk58rklk3" path="res://Arts/LabTilesSmaller.png" id="1_hd1qm"]
-[ext_resource type="PackedScene" uid="uid://ivfx4h4kbbbh" path="res://scenes/CharacterTopDown.tscn" id="2_ki1a1"]
-[ext_resource type="Script" uid="uid://ce3k0m4vqojrk" path="res://Scripts/CharacterTopDown.cs" id="3_1xcrp"]
-[ext_resource type="PackedScene" uid="uid://dnrxmcp58btj8" path="res://scenes/NextRoomGate.tscn" id="4_clh86"]
+[ext_resource type="PackedScene" uid="uid://ivfx4h4kbbbh" path="res://Scenes/PlayerTopDown.tscn" id="2_ki1a1"]
+[ext_resource type="PackedScene" uid="uid://dnrxmcp58btj8" path="res://Scenes/NextRoomGate.tscn" id="4_clh86"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2ke8o"]
 texture = ExtResource("1_hd1qm")
@@ -30,7 +29,6 @@ tile_set = SubResource("TileSet_jide4")
 [node name="PlayerTopDown" parent="." unique_id=1169013231 instance=ExtResource("2_ki1a1")]
 position = Vector2(613, 619)
 scale = Vector2(0.4, 0.4)
-script = ExtResource("3_1xcrp")
 
 [node name="Topdown_level_2" parent="." unique_id=608473824 instance=ExtResource("4_clh86")]
 position = Vector2(611, 690)

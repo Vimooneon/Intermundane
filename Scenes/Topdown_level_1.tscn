@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dlo3lk58rklk3" path="res://Arts/LabTilesSmaller.png" id="1_g3m6n"]
 [ext_resource type="PackedScene" uid="uid://dnrxmcp58btj8" path="res://Scenes/NextRoomGate.tscn" id="2_dbsrk"]
-[ext_resource type="PackedScene" uid="uid://ivfx4h4kbbbh" path="res://Scenes/CharacterTopDown.tscn" id="3_03ao7"]
+[ext_resource type="PackedScene" uid="uid://ivfx4h4kbbbh" path="res://Scenes/PlayerTopDown.tscn" id="3_03ao7"]
 [ext_resource type="PackedScene" uid="uid://c88gowhkf0qnp" path="res://Scenes/despondencyEnemyTopDown.tscn" id="4_g3m6n"]
 [ext_resource type="PackedScene" uid="uid://dqfb1j7adpv3n" path="res://Scenes/Damage_zone.tscn" id="5_dbsrk"]
 
@@ -47,7 +47,7 @@ z_index = 2
 position = Vector2(1179, 331)
 
 [node name="despondencyEnemyTopDown" parent="." unique_id=708225254 instance=ExtResource("4_g3m6n")]
-position = Vector2(252, 187)
+position = Vector2(296, 245)
 
 [node name="DamageZone" parent="." unique_id=103201379 instance=ExtResource("5_dbsrk")]
 position = Vector2(1119.2231, 559.7438)
@@ -58,6 +58,7 @@ position = Vector2(-0.22314453, -0.24377441)
 shape = SubResource("RectangleShape2D_vt6hs")
 
 [node name="Label" type="Label" parent="." unique_id=1218064229]
+visible = false
 offset_left = 1098.0
 offset_top = 544.0
 offset_right = 1140.0

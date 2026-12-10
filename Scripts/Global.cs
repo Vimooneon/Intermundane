@@ -8,6 +8,7 @@ public partial class Global : Node
     private CanvasLayer _fader;
     private AnimationPlayer _faderAnim;
     private TextureProgressBar hpbar;
+    private TextureProgressBar energybar;
     private AttackChoiceUI attackUI;
     private bool SlowDown = false;
 
@@ -15,12 +16,15 @@ public partial class Global : Node
 
     public int PlayerMaxHP = 100;
     public int PlayerHP = 100;
+    public double Energy = 100;
 
     public Node CurrentScene { get; set; }
 
     public Dictionary<string, Item> Inventory = new Dictionary<string, Item>();
 
     public Dictionary<string, bool> RemoveOnMap = new Dictionary<string, bool>();
+
+    public Dictionary<string, bool> DefeatedEnemies = new Dictionary<string, bool>();
 
     public override void _Ready()
     {
@@ -59,6 +63,7 @@ public partial class Global : Node
         var scene = (CanvasLayer)hpScene.Instantiate();
         AddChild(scene);
         hpbar = scene.GetNode<TextureProgressBar>("hpProgressBar");
+        energybar = scene.GetNode<TextureProgressBar>("energyProgressBar");
     }
 
     private void InitAttack()
@@ -81,7 +86,7 @@ public partial class Global : Node
         attackUI.Visible = false;
 		attackUI.ProcessMode = ProcessModeEnum.Disabled;
         Engine.TimeScale = 1;
-        CharacterSideView player = CurrentScene.GetNodeOrNull<CharacterSideView>("Player");
+        PlayerSideView player = CurrentScene.GetNodeOrNull<PlayerSideView>("Player");
         if (GodotObject.IsInstanceValid(player))
         {
             player.choosingAnAttack = false;
@@ -162,32 +167,33 @@ public partial class Global : Node
         {
             PlayerHP = 0;
             RestartGame();
-
         }
         hpbar.Value = PlayerHP;
-        //Engine.TimeScale = 0.8;
-
         hpbar.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
 
-        CharacterBody2D player = CurrentScene.GetNodeOrNull<CharacterBody2D>("Player");
-        CharacterBody2D playerTD = CurrentScene.GetNodeOrNull<CharacterBody2D>("PlayerTopDown");
+        Player player = CurrentScene.GetNodeOrNull<Player>("Player");
+        Player playerTD = CurrentScene.GetNodeOrNull<Player>("PlayerTopDown");
         if (GodotObject.IsInstanceValid(player))
         {
-            player.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
-            player.Velocity = force;
-            player.SetCollisionLayerValue(2, false);
-            player.SetCollisionMaskValue(2, false);
-            player.GetNode<Godot.Timer>("DamageCooldown").Start();
+            ApplyKnockback(player, force);
+            DamageCooldown(player);
         }
         else if (GodotObject.IsInstanceValid(playerTD))
         {
-            playerTD.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
-            playerTD.Velocity = force;
-            playerTD.SetCollisionLayerValue(2, false);
-            playerTD.SetCollisionMaskValue(2, false);
-            playerTD.GetNode<Godot.Timer>("DamageCooldown").Start();
+            ApplyKnockback(playerTD, force);
+            DamageCooldown(playerTD);
         }
-        
+    }
+
+    private void ApplyKnockback(CharacterBody2D player, Godot.Vector2 force){
+        player.Velocity = force;
+    }
+
+    private void DamageCooldown(CharacterBody2D player){
+        player.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
+        player.SetCollisionLayerValue(2, false);
+        player.SetCollisionMaskValue(2, false);
+        player.GetNode<Godot.Timer>("DamageCooldown").Start();
     }
     
     public void PlayerHeal(int amount)
@@ -209,7 +215,7 @@ public partial class Global : Node
     {
         var gameOver = _fader.GetNode<Label>("Label");
         gameOver.Visible = true;
-        GotoScene("res://Scenes/Side_level_1.tscn", true);
+        GotoScene("res://Scenes/Side_level_1.tscn", true); //To Do: replace with data from last save
         await ToSignal(_faderAnim, "animation_finished");
         gameOver.Visible = false;
         PlayerHP = 100;
@@ -231,9 +237,10 @@ public partial class Global : Node
         return null;
     }
 
+    //initialises player inventory, default amount of each item is set to 0
     private void InitInventory()
     {
-        Item key = new Item(false, "KeyGreen", "Opens the green lock", 0);
+        Item key = new Item("KeyGreen", "Opens the green lock");
         Inventory["KeyGreen"] = key;
 
     }

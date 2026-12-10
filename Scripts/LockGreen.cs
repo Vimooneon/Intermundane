@@ -23,17 +23,13 @@ public partial class LockGreen : StaticBody2D
 
 	public void OnUnlock(Node2D obj)
 	{
-		//CharacterBody2D plCharBody = null;
 		try
 		{
-			//plCharBody = obj as CharacterBody2D;
 			if (obj.Name == "Player" || obj.Name == "PlayerTopDown")
 			{
-
 				var global = GetNode<Global>("/root/Global");
-				if (global.Inventory["KeyGreen"].getAmount() == 1)
+				if (global.Inventory["KeyGreen"].remove())
                 {
-					global.Inventory["KeyGreen"].remove();
 					UnlockDoor();
                 }
 			}
@@ -42,19 +38,17 @@ public partial class LockGreen : StaticBody2D
 		{
 			GD.Print("Wrong collider " + e);
 		}
-
 	}
 	
 	private async void UnlockDoor()
 	{
-        
 		AnimationPlayer anim = this.GetNode<AnimationPlayer>("AnimationPlayer");
 		anim.Play("DoorUnlock");
         // Wait for fade-out animation to finish
         await ToSignal(anim, "animation_finished");
+		this.ProcessMode = ProcessModeEnum.Disabled;
 
 		var global = GetNode<Global>("/root/Global");
 		global.RemoveOnMap[this.Name] = true;
-		this.ProcessMode = ProcessModeEnum.Disabled;
     }
 }

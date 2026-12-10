@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://be6fb7idvhpw7" path="res://Arts/DesponyChibi1.png" id="1_ifo8i"]
 [ext_resource type="Script" uid="uid://cdgqtjupruvt0" path="res://Scripts/DespondencyEnemyTopDown.cs" id="1_xfdhx"]
 [ext_resource type="PackedScene" uid="uid://dqfb1j7adpv3n" path="res://Scenes/Damage_zone.tscn" id="2_xfdhx"]
+[ext_resource type="Texture2D" uid="uid://d2d6hyfn2hs3u" path="res://Arts/EmptyPallet.png" id="4_vryen"]
+[ext_resource type="Texture2D" uid="uid://cayowx6vay51i" path="res://Arts/HpPallet.png" id="5_idgwv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vt6hs"]
 size = Vector2(130, 103.25)
@@ -126,6 +128,29 @@ wait_time = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" unique_id=2020008668]
 shape = SubResource("CircleShape2D_vt6hs")
+
+[node name="EnergyBar" type="TextureProgressBar" parent="." unique_id=1865264684]
+offset_left = -52.0
+offset_top = -72.0
+offset_right = 300.0
+offset_bottom = -10.0
+scale = Vector2(0.3, 0.3)
+max_value = 5.0
+step = 0.1
+value = 5.0
+texture_under = ExtResource("4_vryen")
+texture_progress = ExtResource("5_idgwv")
+tint_progress = Color(3.1230943, 3.4001231, 0, 1)
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1193209369]
+offset_left = -51.0
+offset_top = -91.0
+offset_right = 301.0
+offset_bottom = -29.0
+scale = Vector2(0.3, 0.3)
+value = 100.0
+texture_under = ExtResource("4_vryen")
+texture_progress = ExtResource("5_idgwv")
 
 [connection signal="timeout" from="DamageCooldown" to="." method="DamageCooldownTimerEnd"]
 [connection signal="timeout" from="ParalyzedCooldown" to="." method="ParalyzedCooldownTimerEnd"]

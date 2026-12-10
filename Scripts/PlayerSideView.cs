@@ -3,7 +3,7 @@ using Microsoft.VisualBasic;
 using System;
 using System.Runtime.CompilerServices;
 
-public partial class CharacterSideView : CharacterBody2D
+public partial class PlayerSideView : Player
 {
 
     public const float Speed = 120.0f;
@@ -17,9 +17,6 @@ public partial class CharacterSideView : CharacterBody2D
     private AnimatedSprite2D sprite2d;
     public Area2D attack;
     private Camera2D camera;
-
-    private bool attacking = false;
-    public bool choosingAnAttack = false;
 
     //var CoyoteLength = 6;  // How many in-air frames to allow jumping
     Boolean CoyoteTime = false;  // Track whether we're in coyote time or not
@@ -53,19 +50,19 @@ public partial class CharacterSideView : CharacterBody2D
         else
             sprite2d.Animation = "default";
 
-        if (!IsOnFloor())
+        if (!IsOnFloor()) //applies gravity if the player is not standing on the ground
         {
             velocity.Y += gravity * (float)delta;
-            //sprite2d.Animation = "jumping";
         }
-        else
+        else //resets jumping state each time character touches the ground
         {
             Jumping = false;
         }
 
-        if (!IsOnFloor() && !Jumping)
+        if (!IsOnFloor() && !Jumping) //starts coyote time each time player walks off the ledge (stops being on floor and isn't jumping)
         {
             CoyoteTime = true;
+            Jumping = true;
             GetNode<Godot.Timer>("CoyoteTimer").Start();
         }
 
@@ -75,9 +72,10 @@ public partial class CharacterSideView : CharacterBody2D
             velocity.Y = JumpVelocity;
             Jumping = true;
             CoyoteTime = false;
+            //sprite2d.Animation = "jumping";
         }
         //Less jump height if button tapped instead of held
-        if (Input.IsActionJustReleased("jump") && velocity.Y < 0 && !choosingAnAttack)
+        if (Input.IsActionJustReleased("jump") && velocity.Y < 0)
         {
             velocity.Y *= LowJumpMult;
         }
@@ -158,35 +156,4 @@ public partial class CharacterSideView : CharacterBody2D
         attacking = false;
         attack.Position = new Godot.Vector2(pos.X, pos.Y);
     }
-
-    public void OnScratchInAttackRange(Node2D obj)
-    {
-        try
-        {
-            if (attacking)
-            {
-                string name = obj.Name;
-                if (name.Contains("Enemy") || name.Contains("enemy"))
-                {
-                    Enemy enmy = (Enemy)obj;
-                    enmy.EnemyTakeDamage(34, (float)0.4);
-                }
-            }
-
-        }
-        catch (Exception e)
-        {
-            GD.Print("Wrong collider " + e);
-        }
-    }
-
-    public void DamageCooldownTimerEnd()
-    {
-        var global = GetNode<Global>("/root/Global");
-        global.DamageTakeCooldown = false;
-        SetCollisionLayerValue(2, true);
-        SetCollisionMaskValue(2, true);
-
-    }
-    
 }

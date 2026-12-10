@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bwcux7l6qc3ke" path="res://Arts/LabWall2Small.png" id="1_ifx1w"]
 [ext_resource type="Texture2D" uid="uid://dlo3lk58rklk3" path="res://Arts/LabTilesSmaller.png" id="2_ss8jk"]
 [ext_resource type="PackedScene" uid="uid://dnrxmcp58btj8" path="res://Scenes/NextRoomGate.tscn" id="3_ysk0v"]
-[ext_resource type="PackedScene" uid="uid://c3ur2ytiqhbm2" path="res://Scenes/CharacterSideView.tscn" id="4_oob3o"]
+[ext_resource type="PackedScene" uid="uid://c3ur2ytiqhbm2" path="res://Scenes/PlayerSideView.tscn" id="4_oob3o"]
 [ext_resource type="PackedScene" uid="uid://mvvm1doprh1o" path="res://Scenes/Camera_2d.tscn" id="5_imt0h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]

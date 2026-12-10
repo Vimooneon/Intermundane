@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dlo3lk58rklk3" path="res://Arts/LabTilesSmaller.png" id="2_ivh7d"]
 [ext_resource type="PackedScene" uid="uid://dnrxmcp58btj8" path="res://Scenes/NextRoomGate.tscn" id="3_woh25"]
 [ext_resource type="PackedScene" uid="uid://mvvm1doprh1o" path="res://Scenes/Camera_2d.tscn" id="4_d7yr0"]
-[ext_resource type="PackedScene" uid="uid://c3ur2ytiqhbm2" path="res://Scenes/CharacterSideView.tscn" id="5_7yhtt"]
+[ext_resource type="PackedScene" uid="uid://c3ur2ytiqhbm2" path="res://Scenes/PlayerSideView.tscn" id="5_7yhtt"]
 [ext_resource type="PackedScene" uid="uid://dqfb1j7adpv3n" path="res://Scenes/Damage_zone.tscn" id="6_ivh7d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ivh7d"]

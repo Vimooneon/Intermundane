@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://6a55cp7gm0vm"]
 
 [ext_resource type="Texture2D" uid="uid://bybn821e308jf" path="res://Arts/LabTilesUpd.png" id="1_i4ft8"]
-[ext_resource type="PackedScene" uid="uid://c3ur2ytiqhbm2" path="res://Scenes/CharacterSideView.tscn" id="2_1lalb"]
+[ext_resource type="PackedScene" uid="uid://c3ur2ytiqhbm2" path="res://Scenes/PlayerSideView.tscn" id="2_1lalb"]
 [ext_resource type="PackedScene" uid="uid://mvvm1doprh1o" path="res://Scenes/Camera_2d.tscn" id="3_d7j1n"]
 [ext_resource type="PackedScene" uid="uid://dnrxmcp58btj8" path="res://Scenes/NextRoomGate.tscn" id="4_77wkc"]
 

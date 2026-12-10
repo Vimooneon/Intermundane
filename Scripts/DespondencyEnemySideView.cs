@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class DespondencyEnemy : Enemy
+public partial class DespondencyEnemySideView : Enemy
 {
 	private Sprite2D sprite2d;
 
@@ -14,6 +14,8 @@ public partial class DespondencyEnemy : Enemy
 		ray_right = this.GetNode<RayCast2D>("RayCastRight");
 		ray_left = this.GetNode<RayCast2D>("RayCastLeft");
 		sprite2d = this.GetNode<Sprite2D>("Sprite2D");
+		hpbar = this.GetNode<TextureProgressBar>("HealthBar");
+		energybar = this.GetNode<TextureProgressBar>("EnergyBar");
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

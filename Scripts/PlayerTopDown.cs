@@ -1,15 +1,12 @@
 using Godot;
 using System;
 
-public partial class CharacterTopDown : CharacterBody2D
+public partial class PlayerTopDown : Player
 {
     public const float Speed = 400.0f;
 
     public AnimatedSprite2D sprite;
     public Area2D attack;
-
-    private bool attacking = false;
-    public bool choosingAnAttack = false;
 	
 	public override void _Ready()
 	{
@@ -24,6 +21,7 @@ public partial class CharacterTopDown : CharacterBody2D
             return;
         }
         Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+        direction = direction.Normalized();
         if (direction != Vector2.Zero)
         {
             direction.X = direction.X * Speed;
@@ -80,8 +78,8 @@ public partial class CharacterTopDown : CharacterBody2D
             return;
 
         Godot.Vector2 pos = attack.Position;
-        //offsets the attack to the right if player is facing the opposite direction
         
+        //offsets the attack based on player's facing direction
         if (sprite.Animation == "walk_right")
         {
             attack.Position = new Godot.Vector2(pos.X + 320, pos.Y);
@@ -103,36 +101,6 @@ public partial class CharacterTopDown : CharacterBody2D
         await ToSignal(anim, "animation_finished");
         attack.Visible = false;
         attacking = false;
-        attack.Position = new Godot.Vector2(pos.X, pos.Y);
-    }
-
-    public void OnScratchInAttackRange(Node2D obj)
-    {
-        try
-        {
-            if (attacking)
-            {
-                string name = obj.Name;
-                if (name.Contains("Enemy") || name.Contains("enemy"))
-                {
-                    Enemy enmy = (Enemy)obj;
-                    enmy.EnemyTakeDamage(34, (float)0.4);
-                }
-            }
-
-        }
-        catch (Exception e)
-        {
-            GD.Print("Wrong collider " + e);
-        }
-    }
-
-    public void DamageCooldownTimerEnd()
-    {
-        var global = GetNode<Global>("/root/Global");
-        global.DamageTakeCooldown = false;
-        SetCollisionLayerValue(2, true);
-        SetCollisionMaskValue(2, true);
-
+        attack.Position = new Godot.Vector2(pos.X, pos.Y); //resets attack offset
     }
 }

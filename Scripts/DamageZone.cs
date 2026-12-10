@@ -40,8 +40,8 @@ public partial class DamageZone : Area2D
                 {
                     CharacterBody2D player = (CharacterBody2D)obj;
                     force = player.Velocity;
-                    force.X /= 2;
-                    force.Y /= 2;
+                    force.X /= -2;
+                    force.Y /= -2;
                 }
                 var global = GetNode<Global>("/root/Global");
 				global.PlayerTakeDamage(DamageAmount, force);
