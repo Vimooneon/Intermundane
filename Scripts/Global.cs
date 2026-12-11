@@ -31,7 +31,11 @@ public partial class Global : Node
         Viewport root = GetTree().Root;
         // Using a negative index counts from the end, so this gets the last child node of `root`.
         CurrentScene = root.GetChild(-1);
+        InitialiseGame();
+    }
 
+    public void InitialiseGame()
+    {
         InitFader();
         InitHP();
         InitAttack();
