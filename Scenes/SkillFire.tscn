@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://qefpwi4d4jyx"]
+
+[ext_resource type="Script" uid="uid://cp4wka1xq5qtr" path="res://Scripts/SkillInteraction.cs" id="1_50k27"]
+[ext_resource type="Texture2D" uid="uid://b4prdlnebyl7w" path="res://Arts/SkillsFire.png" id="1_eytxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s132v"]
+size = Vector2(333, 208)
+
+[node name="SkillFire" type="Node2D" unique_id=128745054]
+script = ExtResource("1_50k27")
+
+[node name="Fire" type="Sprite2D" parent="." unique_id=367976938]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_eytxe")
+
+[node name="FireArea" type="Area2D" parent="." unique_id=1531305694]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FireArea" unique_id=1137197105]
+position = Vector2(-1.5, -10)
+shape = SubResource("RectangleShape2D_s132v")
+
+[connection signal="body_entered" from="FireArea" to="." method="OnFireInAttackRange"]

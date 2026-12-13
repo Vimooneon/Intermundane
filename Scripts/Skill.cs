@@ -1,19 +1,27 @@
-public class Skill
+using Godot;
+
+public abstract class Skill
 {
     public string name;
     public string description;
     public double cost;
-    public bool instant;
+    public bool relativeCost = false;
+    public double duration;
+    public bool skillActive = false;
+    public int damage = 0;
+    public float paralysisDuration = 0.4f;
 
-    public Skill (string name, string description, double cost, bool instant)
+    public Skill (string name, string description)
     {
         this.name = name;
         this.description = description;
-        this.cost = cost;
-        this.instant = instant;
     }
 
     public bool ActivateCondition(double currentAdrenaline){
         return currentAdrenaline>cost;
     }
+
+    public abstract void Activate(Player player);
+
+    public abstract void Deactivate(Player player);
 }

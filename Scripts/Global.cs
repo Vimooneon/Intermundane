@@ -16,11 +16,14 @@ public partial class Global : Node
 
     public int PlayerMaxHP = 100;
     public int PlayerHP = 100;
+    public double MaxEnergy = 100;
     public double Energy = 100;
+    public string currentSkill = "Fire";
 
     public Node CurrentScene { get; set; }
 
     public Dictionary<string, Item> Inventory = new Dictionary<string, Item>();
+    public Dictionary<string, Skill> Skills = new Dictionary<string, Skill>();
 
     public Dictionary<string, bool> RemoveOnMap = new Dictionary<string, bool>();
 
@@ -40,6 +43,7 @@ public partial class Global : Node
         InitHP();
         InitAttack();
         InitInventory();
+        InitSkills();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -90,7 +94,7 @@ public partial class Global : Node
         attackUI.Visible = false;
 		attackUI.ProcessMode = ProcessModeEnum.Disabled;
         Engine.TimeScale = 1;
-        PlayerSideView player = CurrentScene.GetNodeOrNull<PlayerSideView>("Player");
+        Player player = GetPlayer();
         if (GodotObject.IsInstanceValid(player))
         {
             player.choosingAnAttack = false;
@@ -99,6 +103,7 @@ public partial class Global : Node
 
     public void GotoScene(string path, bool fade) //Global function of changing scenes called from other functions, has FadeIn on new scene option
     {
+        ResetPlayerState();
         if (fade)
         {
             GotoSceneFader(path);
@@ -176,28 +181,46 @@ public partial class Global : Node
         hpbar.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
 
         Player player = CurrentScene.GetNodeOrNull<Player>("Player");
-        Player playerTD = CurrentScene.GetNodeOrNull<Player>("PlayerTopDown");
+        if (!GodotObject.IsInstanceValid(player))
+        {
+            player = CurrentScene.GetNodeOrNull<Player>("PlayerTopDown");
+        }
         if (GodotObject.IsInstanceValid(player))
         {
             ApplyKnockback(player, force);
             DamageCooldown(player);
-        }
-        else if (GodotObject.IsInstanceValid(playerTD))
-        {
-            ApplyKnockback(playerTD, force);
-            DamageCooldown(playerTD);
+            player.DisableCollision();
         }
     }
 
-    private void ApplyKnockback(CharacterBody2D player, Godot.Vector2 force){
-        player.Velocity = force;
+    public void ApplyKnockback(Player player, Godot.Vector2 force){
+        Godot.Vector2 velocity = player.Velocity;
+        velocity.X += force.X;
+        velocity.Y += force.Y;
+        player.Velocity = velocity;
     }
 
-    private void DamageCooldown(CharacterBody2D player){
+    public void DamageCooldown(Player player){
         player.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
-        player.SetCollisionLayerValue(2, false);
-        player.SetCollisionMaskValue(2, false);
         player.GetNode<Godot.Timer>("DamageCooldown").Start();
+    }
+
+    public void PlayerUseSkill()
+    {
+        Skill skill = Skills[currentSkill];
+        if (skill.ActivateCondition(Energy))
+        {
+            if (skill.relativeCost)
+            {
+                Energy = 0;
+            }
+            else
+            {
+                Energy -= skill.cost;
+            }
+            skill.Activate(GetPlayer());
+            energybar.Value = Energy;
+        }
     }
     
     public void PlayerHeal(int amount)
@@ -222,14 +245,15 @@ public partial class Global : Node
         GotoScene("res://Scenes/Side_level_1.tscn", true); //To Do: replace with data from last save
         await ToSignal(_faderAnim, "animation_finished");
         gameOver.Visible = false;
+        ResetPlayerState();
         PlayerHP = 100;
         hpbar.Value = PlayerHP;
     }
 
-    public CharacterBody2D GetPlayer()
+    public Player GetPlayer()
     {
-        CharacterBody2D player = CurrentScene.GetNodeOrNull<CharacterBody2D>("Player");
-        CharacterBody2D playerTD = CurrentScene.GetNodeOrNull<CharacterBody2D>("PlayerTopDown");
+        Player player = CurrentScene.GetNodeOrNull<Player>("Player");
+        Player playerTD = CurrentScene.GetNodeOrNull<Player>("PlayerTopDown");
         if (GodotObject.IsInstanceValid(player))
         {
             return player;
@@ -247,5 +271,33 @@ public partial class Global : Node
         Item key = new Item("KeyGreen", "Opens the green lock");
         Inventory["KeyGreen"] = key;
 
+    }
+
+    private void InitSkills()
+    {
+        SkillFire fire = new SkillFire("Fire Dash", "Gives a movement boost to facing direction");
+        Skills["Fire"] = fire;
+        SkillShield shield = new SkillShield("Magic shield", "Blocks incoming damage");
+        Skills["Shield"] = shield;
+    }
+
+    public void ResetPlayerState()
+    {
+        Player player = GetPlayer();
+        Skills[currentSkill].Deactivate(player);
+        DamageTakeCooldown = false;
+    }
+
+    public void PlayerRegainEnergy(double amount)
+    {
+        if (Energy + amount < MaxEnergy)
+        {
+            Energy += amount;
+        }
+        else
+        {
+            Energy = MaxEnergy;
+        }
+        energybar.Value = Energy;
     }
 }

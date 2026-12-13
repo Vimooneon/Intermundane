@@ -4,9 +4,6 @@ using System;
 public partial class PlayerTopDown : Player
 {
     public const float Speed = 400.0f;
-
-    public AnimatedSprite2D sprite;
-    public Area2D attack;
 	
 	public override void _Ready()
 	{
@@ -36,21 +33,25 @@ public partial class PlayerTopDown : Player
         if (direction.X > 1)
         {
             sprite.Animation = "walk_right";
+            facingDirection = PlayerDirection.Right;
         }
 
         if (direction.X < -1)
         {
             sprite.Animation = "walk_left";
+            facingDirection = PlayerDirection.Left;
         }
 
         if (direction.Y > 1)
         {
             sprite.Animation = "walk_down";
+            facingDirection = PlayerDirection.Down;
         }
 
         if (direction.Y < -1)
         {
             sprite.Animation = "walk_up";
+            facingDirection = PlayerDirection.Up;
         }
 
         if (direction.X == 0 && direction.Y == 0)
@@ -65,42 +66,22 @@ public partial class PlayerTopDown : Player
         Velocity = direction;
         MoveAndSlide();
 
+        if (Input.IsActionJustPressed("attack_choice") && !choosingAnAttack)
+        {
+            var global = GetNode<Global>("/root/Global");
+            global.ShowAttack();
+            choosingAnAttack = true;
+        }
+
         if (Input.IsActionJustPressed("attack"))
         {
             AttackInFront();
         }
-    }
 
-    public async void AttackInFront()
-    {
-        //prevents from attacking again if currently executing an attack
-        if (attacking || choosingAnAttack)
-            return;
-
-        Godot.Vector2 pos = attack.Position;
-        
-        //offsets the attack based on player's facing direction
-        if (sprite.Animation == "walk_right")
+        if (threatSources > 0)
         {
-            attack.Position = new Godot.Vector2(pos.X + 320, pos.Y);
+            var global = GetNode<Global>("/root/Global");
+            global.PlayerRegainEnergy(5*delta*threatSources);
         }
-        if (sprite.Animation == "walk_up")
-        {
-            attack.Position = new Godot.Vector2(pos.X + 160, pos.Y-160);
-        }
-        if (sprite.Animation == "walk_down")
-        {
-            attack.Position = new Godot.Vector2(pos.X + 160, pos.Y+160);
-        }
-
-        attacking = true;
-        attack.Visible = true;
-        var anim = attack.GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-        anim.Frame = 0;
-        anim.Play();
-        await ToSignal(anim, "animation_finished");
-        attack.Visible = false;
-        attacking = false;
-        attack.Position = new Godot.Vector2(pos.X, pos.Y); //resets attack offset
     }
 }

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://csq3w4undew5k"]
+
+[ext_resource type="Texture2D" uid="uid://ctyuuro55qcnh" path="res://Arts/SkillsShield.png" id="1_uggg8"]
+
+[node name="SkillShield" type="Node2D" unique_id=624158982]
+visible = false
+position = Vector2(-6.9999995, -17.999998)
+scale = Vector2(0.7, 0.7)
+
+[node name="Shield" type="Sprite2D" parent="." unique_id=1213176449]
+modulate = Color(1, 1, 1, 0.8039216)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("1_uggg8")

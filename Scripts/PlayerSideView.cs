@@ -14,18 +14,15 @@ public partial class PlayerSideView : Player
     public const float LowJumpMult = 0.5f; // Cuts velocity to 50% if tapped
     public const float CameraAheadMult = 1.5f;
 
-    private AnimatedSprite2D sprite2d;
-    public Area2D attack;
     private Camera2D camera;
 
     //var CoyoteLength = 6;  // How many in-air frames to allow jumping
     Boolean CoyoteTime = false;  // Track whether we're in coyote time or not
-    Boolean LastFloor = false;  // Last frame's on-floor state
     Boolean Jumping = false;
  
     public override void _Ready()
     {
-        sprite2d = GetNode<AnimatedSprite2D>("Sprite2D");
+        sprite = GetNode<AnimatedSprite2D>("Sprite2D");
         attack = GetNode<Area2D>("Scratch");
 
         camera = GetTree().Root.GetChild(1, false).GetNode<Camera2D>("Camera2D");
@@ -45,10 +42,10 @@ public partial class PlayerSideView : Player
         }
         Vector2 velocity = Velocity;
 
-        if (Math.Abs(velocity.X) > 1)
-            sprite2d.Animation = "walk";
+        if (Math.Abs(velocity.X) > 1 && Math.Abs(velocity.Y) < 1)
+            sprite.Animation = "walk";
         else
-            sprite2d.Animation = "default";
+            sprite.Animation = "default";
 
         if (!IsOnFloor()) //applies gravity if the player is not standing on the ground
         {
@@ -100,7 +97,15 @@ public partial class PlayerSideView : Player
             }
             // Flip the sprite based on the direction.
             bool isLeft = velocity.X < 0;
-            sprite2d.FlipH = !isLeft;
+            sprite.FlipH = !isLeft;
+            if (isLeft)
+            {
+                facingDirection = PlayerDirection.Left;
+            }
+            else
+            {
+                facingDirection = PlayerDirection.Right;
+            }
         }
         else
         {
@@ -126,34 +131,16 @@ public partial class PlayerSideView : Player
             global.ShowAttack();
             choosingAnAttack = true;
         }
+
+        if (threatSources > 0)
+        {
+            var global = GetNode<Global>("/root/Global");
+            global.PlayerRegainEnergy(10*delta*threatSources);
+        }
     }
 
     public void CoyteTimerEnd()
     {
         CoyoteTime = false;
-    }
-
-    public async void AttackInFront()
-    {
-        //prevents from attacking again if currently executing an attack
-        if (attacking || choosingAnAttack)
-            return;
-
-        Godot.Vector2 pos = attack.Position;
-        //offsets the attack to the right if player is facing the opposite direction
-        if (sprite2d.FlipH)
-        {
-            attack.Position = new Godot.Vector2(pos.X+320, pos.Y);
-        }
-
-        attacking = true;
-        attack.Visible = true;
-        var anim = attack.GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-        anim.Frame = 0;
-        anim.Play();
-        await ToSignal(anim, "animation_finished");
-        attack.Visible = false;
-        attacking = false;
-        attack.Position = new Godot.Vector2(pos.X, pos.Y);
     }
 }

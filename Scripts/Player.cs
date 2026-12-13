@@ -9,6 +9,21 @@ public partial class Player : CharacterBody2D
     private int attackDamage = 34;
     private float paralysisDuration = 0.4f;
 
+    protected AnimatedSprite2D sprite;
+    public Area2D attack;
+
+    public enum PlayerDirection
+    {
+        Right,
+        Left,
+        Up,
+        Down
+    }
+
+    public PlayerDirection facingDirection = PlayerDirection.Left;
+
+    public int threatSources = 0;
+
     public void OnScratchInAttackRange(Node2D obj)
     {
         try
@@ -22,7 +37,6 @@ public partial class Player : CharacterBody2D
                     enmy.EnemyTakeDamage(attackDamage, paralysisDuration);
                 }
             }
-
         }
         catch (Exception e)
         {
@@ -34,7 +48,88 @@ public partial class Player : CharacterBody2D
     {
         var global = GetNode<Global>("/root/Global");
         global.DamageTakeCooldown = false;
+        EnableCollision();
+    }
+
+    public async void AttackInFront()
+    {
+        //prevents from attacking again if currently executing an attack
+        if (attacking || choosingAnAttack)
+            return;
+
+        Godot.Vector2 pos = attack.Position;
+        
+        //offsets the attack based on player's facing direction
+        if (facingDirection == PlayerDirection.Right)
+        {
+            attack.Position = new Godot.Vector2(pos.X + 320, pos.Y);
+        } else if (facingDirection == PlayerDirection.Up)
+        {
+            attack.Position = new Godot.Vector2(pos.X + 160, pos.Y-160);
+        } else if (facingDirection == PlayerDirection.Down)
+        {
+            attack.Position = new Godot.Vector2(pos.X + 160, pos.Y+160);
+        }
+
+        attacking = true;
+        attack.Visible = true;
+        var anim = attack.GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        anim.Frame = 0;
+        anim.Play();
+        await ToSignal(anim, "animation_finished");
+        attack.Visible = false;
+        attacking = false;
+        attack.Position = new Godot.Vector2(pos.X, pos.Y); //resets attack offset
+    }
+
+    public void DisableCollision()
+    {
+        SetCollisionLayerValue(2, false);
+        SetCollisionMaskValue(2, false);
+    }
+
+    public void EnableCollision()
+    {
         SetCollisionLayerValue(2, true);
         SetCollisionMaskValue(2, true);
+    }
+
+    public void SkillTimerEnd()
+    {
+        var global = GetNode<Global>("/root/Global");
+        global.Skills[global.currentSkill].Deactivate(this);
+    }
+
+    public void DangerZoneEntered(Node2D obj)
+    {
+        try
+        {
+            string name = obj.Name;
+            //GD.Print("Threats: " + threatSources + " Name: " + name);
+            if (name.Contains("Enemy") || name.Contains("enemy"))
+            {
+                threatSources++;
+            }
+        }
+        catch (Exception e)
+        {
+            GD.Print("Wrong collider " + e);
+        }
+    }
+
+    public void DangerZoneLeft(Node2D obj)
+    {
+        try
+        {
+            string name = obj.Name;
+            if (name.Contains("Enemy") || name.Contains("enemy"))
+            {
+                threatSources--;
+            }
+        }
+        catch (Exception e)
+        {
+            GD.Print("Wrong collider " + e);
+        }
     }
 }

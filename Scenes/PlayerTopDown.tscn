@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bfl2544vuek5h" path="res://Arts/PaperCutSpriteSheet.png" id="2_l73b2"]
 [ext_resource type="Texture2D" uid="uid://ddjrabw42tf1u" path="res://Arts/PaperCutSpriteSheetFlipped.png" id="3_xd0ci"]
 [ext_resource type="Texture2D" uid="uid://dwp4xae5vvh1u" path="res://Arts/ClawHit.png" id="5_cttgm"]
+[ext_resource type="PackedScene" uid="uid://csq3w4undew5k" path="res://Scenes/SkillShield.tscn" id="6_0munk"]
+[ext_resource type="PackedScene" uid="uid://qefpwi4d4jyx" path="res://Scenes/SkillFire.tscn" id="7_geqw0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cttgm"]
 atlas = ExtResource("2_l73b2")
@@ -348,6 +350,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6pbjn"]
 size = Vector2(118, 140.25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctaj5"]
+size = Vector2(833, 729)
+
 [node name="Node2D" type="CharacterBody2D" unique_id=1169013231]
 collision_layer = 3
 collision_mask = 3
@@ -385,5 +390,23 @@ shape = SubResource("RectangleShape2D_6pbjn")
 [node name="DamageCooldown" type="Timer" parent="." unique_id=775192549]
 wait_time = 0.5
 
+[node name="SkillTimer" type="Timer" parent="." unique_id=1026088893]
+
+[node name="SkillShield" parent="." unique_id=624158982 instance=ExtResource("6_0munk")]
+
+[node name="SkillFire" parent="." unique_id=128745054 instance=ExtResource("7_geqw0")]
+visible = false
+
+[node name="DangerZone" type="Area2D" parent="." unique_id=1905226388]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=243550596]
+position = Vector2(-7.5, 10.5)
+shape = SubResource("RectangleShape2D_ctaj5")
+
 [connection signal="body_entered" from="Scratch" to="." method="OnScratchInAttackRange"]
 [connection signal="timeout" from="DamageCooldown" to="." method="DamageCooldownTimerEnd"]
+[connection signal="timeout" from="SkillTimer" to="." method="SkillTimerEnd"]
+[connection signal="body_entered" from="DangerZone" to="." method="DangerZoneEntered"]
+[connection signal="body_exited" from="DangerZone" to="." method="DangerZoneLeft"]
