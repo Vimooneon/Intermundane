@@ -1,9 +1,9 @@
 using Godot;
 using System;
 
-public class SkillFire : Skill
+public class SkillFireDash : Skill
 {
-    public SkillFire(string name, string description) : base(name, description)
+    public SkillFireDash(string name, string description) : base(name, description)
     {
         damage = 50;
         duration = 0.8;
@@ -45,5 +45,8 @@ public class SkillFire : Skill
         skill.Visible = false;
         player.EnableCollision();
         skillActive = false;
+        Timer timer = player.GetNode<Timer>("SkillReload");
+        timer.WaitTime = 5;
+        timer.Start();
     }
 }

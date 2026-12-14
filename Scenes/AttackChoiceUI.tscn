@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://cbgpcuo6ktuqs" path="res://Scripts/AttackChoiceUI.cs" id="1_sosey"]
 [ext_resource type="Texture2D" uid="uid://d2d6hyfn2hs3u" path="res://Arts/EmptyPallet.png" id="2_s132v"]
 [ext_resource type="Texture2D" uid="uid://cayowx6vay51i" path="res://Arts/HpPallet.png" id="3_5qse2"]
+[ext_resource type="Texture2D" uid="uid://cinamuqsie5dd" path="res://Arts/ButtonShapeTransparent.png" id="4_5qse2"]
+[ext_resource type="BitMap" uid="uid://b5n8n508sh5ym" path="res://Arts/ButtonShape.bmp" id="5_4hptv"]
+[ext_resource type="Texture2D" uid="uid://bwowuagm87aws" path="res://Arts/ButtonShape2Transparent.png" id="6_q3i2x"]
+[ext_resource type="BitMap" uid="uid://bqtwmedyvkmo5" path="res://Arts/ButtonShape2.bmp" id="7_lnrjw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5mjr0"]
+size = Vector2(107, 104)
 
 [node name="AttackUI" type="CanvasLayer" unique_id=56606293]
 layer = 3
@@ -14,27 +21,16 @@ offset_right = 1278.0
 offset_bottom = 717.0
 color = Color(0.15294118, 0, 0.31764707, 1)
 
-[node name="Back" type="Button" parent="." unique_id=773857789]
-anchors_preset = -1
-anchor_left = 0.48200002
-anchor_top = 0.47200003
-anchor_right = 0.518
-anchor_bottom = 0.528
-offset_left = 3.039978
-offset_top = 0.15997314
-offset_right = -3.040039
-offset_bottom = -0.16000366
-grow_horizontal = 2
-grow_vertical = 2
-text = "Back
-"
-
 [node name="Attack" type="Button" parent="." unique_id=16900722]
 anchors_preset = -1
 anchor_left = 0.48125
 anchor_top = 0.40555555
 anchor_right = 0.51875
 anchor_bottom = 0.45416668
+offset_left = -21.0
+offset_top = -177.0
+offset_right = 9.0
+offset_bottom = -146.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "???"
@@ -46,7 +42,10 @@ anchor_left = 0.5265625
 anchor_top = 0.4722222
 anchor_right = 0.5601562
 anchor_bottom = 0.525
-offset_bottom = 3.0517578e-05
+offset_left = 264.0
+offset_top = -6.0
+offset_right = 307.0
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Heal
@@ -59,6 +58,10 @@ anchor_left = 0.4859375
 anchor_top = 0.54444444
 anchor_right = 0.5125
 anchor_bottom = 0.59305555
+offset_left = -30.0
+offset_top = 163.0
+offset_right = 26.0
+offset_bottom = 194.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Shield"
@@ -70,13 +73,111 @@ anchor_left = 0.44765624
 anchor_top = 0.47361112
 anchor_right = 0.47421876
 anchor_bottom = 0.5222222
+offset_left = -343.0
+offset_top = -16.0
+offset_right = -305.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Fire
 "
 metadata/_edit_use_anchors_ = true
 
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1036382251]
+modulate = Color(1, 1, 1, 0.09411765)
+offset_right = 585.0
+offset_bottom = 720.0
+texture_hover = ExtResource("4_5qse2")
+texture_click_mask = ExtResource("5_4hptv")
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1821653270]
+modulate = Color(1, 1, 1, 0.09411765)
+offset_left = 1281.0
+offset_top = 721.0
+offset_right = 1869.0
+offset_bottom = 1442.0
+rotation = 3.1415927
+texture_hover = ExtResource("4_5qse2")
+texture_click_mask = ExtResource("5_4hptv")
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=1787997071]
+modulate = Color(1, 1, 1, 0.09411765)
+offset_left = 2.0
+offset_right = 1280.0
+offset_bottom = 308.0
+texture_hover = ExtResource("6_q3i2x")
+texture_click_mask = ExtResource("7_lnrjw")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TextureButton4" type="TextureButton" parent="." unique_id=1147091568]
+modulate = Color(1, 1, 1, 0.09411765)
+offset_left = 1278.0
+offset_top = 720.0
+offset_right = 2556.0
+offset_bottom = 1028.0
+rotation = -3.1415794
+texture_hover = ExtResource("6_q3i2x")
+texture_click_mask = ExtResource("7_lnrjw")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=954066514]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1602298402]
+position = Vector2(639.5, 360)
+shape = SubResource("RectangleShape2D_5mjr0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=196050939]
+visible = false
+
+[node name="Polygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1787809862]
+polygon = PackedVector2Array(0, -2, 586, 308, 586, 412, 0, 720)
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=718416715]
+visible = false
+
+[node name="Polygon2D" type="CollisionPolygon2D" parent="Area2D3" unique_id=661908391]
+position = Vector2(1279, 719)
+rotation = -3.1415927
+polygon = PackedVector2Array(0, -2, 585.99994, 307.00006, 585.9999, 411.00006, 0, 720)
+
+[node name="Area2D5" type="Area2D" parent="." unique_id=1399622779]
+visible = false
+rotation = -1.5707964
+
+[node name="Polygon2D" type="CollisionPolygon2D" parent="Area2D5" unique_id=1318261178]
+position = Vector2(-1.0000427, 978)
+rotation = -3.1415927
+polygon = PackedVector2Array(-0.9999603, -302, 306.99997, 285.00006, 306.99997, 392.00006, -1.0002441, 978)
+
+[node name="Area2D6" type="Area2D" parent="." unique_id=2098219346]
+visible = false
+rotation = 1.5707964
+
+[node name="Polygon2D" type="CollisionPolygon2D" parent="Area2D6" unique_id=1726464437]
+position = Vector2(719, -302.00003)
+rotation = -3.1415927
+polygon = PackedVector2Array(-0.9999603, -302, 306.99997, 284.00003, 306.99997, 391.00003, -1.0002441, 978)
+
+[node name="Back" type="Button" parent="." unique_id=773857789]
+anchors_preset = -1
+anchor_left = 0.48200002
+anchor_top = 0.47200003
+anchor_right = 0.518
+anchor_bottom = 0.528
+offset_left = -30.960022
+offset_top = -31.840027
+offset_right = 29.95996
+offset_bottom = 31.839996
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back
+"
+
 [node name="ThinkFast" type="TextureProgressBar" parent="." unique_id=734681115]
+visible = false
 offset_left = 466.0
 offset_top = 619.0
 offset_right = 818.0
@@ -87,7 +188,14 @@ texture_under = ExtResource("2_s132v")
 texture_progress = ExtResource("3_5qse2")
 tint_progress = Color(0.4205681, 1.1145505, 2.5025156, 1)
 
-[connection signal="pressed" from="Back" to="." method="HideUI"]
 [connection signal="pressed" from="Heal" to="." method="HealPlayer"]
 [connection signal="pressed" from="Shield" to="." method="SkillShield"]
 [connection signal="pressed" from="Fire" to="." method="SkillFire"]
+[connection signal="pressed" from="TextureButton" to="." method="SkillFire"]
+[connection signal="pressed" from="TextureButton2" to="." method="HealPlayer"]
+[connection signal="pressed" from="TextureButton4" to="." method="SkillShield"]
+[connection signal="input_event" from="Area2D2" to="." method="BackTest"]
+[connection signal="mouse_entered" from="Area2D2" to="." method="BackTest2"]
+[connection signal="mouse_exited" from="Area2D2" to="." method="BackTest3"]
+[connection signal="mouse_shape_entered" from="Area2D2" to="." method="BackTest4"]
+[connection signal="pressed" from="Back" to="." method="HideUI"]

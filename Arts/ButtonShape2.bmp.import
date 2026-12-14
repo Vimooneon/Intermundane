@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://bqtwmedyvkmo5"
+path="res://.godot/imported/ButtonShape2.bmp-d8f9ae0d7a2691c2d2d8e0cd6c21d09e.res"
+
+[deps]
+
+source_file="res://Arts/ButtonShape2.bmp"
+dest_files=["res://.godot/imported/ButtonShape2.bmp-d8f9ae0d7a2691c2d2d8e0cd6c21d09e.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

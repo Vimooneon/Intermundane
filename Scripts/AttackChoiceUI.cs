@@ -7,6 +7,7 @@ public partial class AttackChoiceUI : CanvasLayer
 	public int maxTimeLeft = 400;
 	public int timeLeft = 400;
 	
+	private Timer reloadTimer;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -25,6 +26,23 @@ public partial class AttackChoiceUI : CanvasLayer
         else
         {
 			HideUI();
+        }
+
+
+		Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+		GD.Print(direction.X + " " + direction.Y);
+        if (direction.X == 1)
+        {
+            HealPlayer();
+        } else if (direction.X == -1)
+        {
+            SkillFire();
+        } else if (direction.Y == 1)
+        {
+            SkillShield();
+        } else if (direction.Y == -1)
+        {
+            //To Do
         }
     }
 

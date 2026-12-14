@@ -5,7 +5,7 @@ public class SkillShield : Skill
 {
     public SkillShield(string name, string description) : base(name, description)
     {
-        cost = 1;
+        cost = 20;
         relativeCost = true;
     }
 
@@ -24,10 +24,14 @@ public class SkillShield : Skill
 
     public override void Deactivate(Player player)
     {
+        GD.Print("Called");
         var global = player.GetNode<Global>("/root/Global");
         global.DamageTakeCooldown = false;
         Node2D skill = player.GetNode<Node2D>("SkillShield");
         skill.Visible = false;
         skillActive = false;
+        Timer timer = player.GetNode<Timer>("SkillReload");
+        timer.WaitTime = 10;
+        timer.Start();
     }
 }

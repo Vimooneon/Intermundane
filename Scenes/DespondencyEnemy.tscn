@@ -140,6 +140,7 @@ texture_under = ExtResource("4_0rj5j")
 texture_progress = ExtResource("5_arhad")
 
 [node name="EnergyBar" type="TextureProgressBar" parent="." unique_id=949669716]
+visible = false
 offset_left = -52.0
 offset_top = -72.0
 offset_right = 300.0

@@ -389,8 +389,10 @@ shape = SubResource("RectangleShape2D_6pbjn")
 
 [node name="DamageCooldown" type="Timer" parent="." unique_id=775192549]
 wait_time = 0.5
+one_shot = true
 
 [node name="SkillTimer" type="Timer" parent="." unique_id=1026088893]
+one_shot = true
 
 [node name="SkillShield" parent="." unique_id=624158982 instance=ExtResource("6_0munk")]
 
@@ -405,8 +407,12 @@ collision_mask = 3
 position = Vector2(-7.5, 10.5)
 shape = SubResource("RectangleShape2D_ctaj5")
 
+[node name="SkillReload" type="Timer" parent="." unique_id=64000278]
+one_shot = true
+
 [connection signal="body_entered" from="Scratch" to="." method="OnScratchInAttackRange"]
 [connection signal="timeout" from="DamageCooldown" to="." method="DamageCooldownTimerEnd"]
 [connection signal="timeout" from="SkillTimer" to="." method="SkillTimerEnd"]
 [connection signal="body_entered" from="DangerZone" to="." method="DangerZoneEntered"]
 [connection signal="body_exited" from="DangerZone" to="." method="DangerZoneLeft"]
+[connection signal="timeout" from="SkillReload" to="." method="SkillReload"]

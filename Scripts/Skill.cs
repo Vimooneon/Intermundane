@@ -17,8 +17,8 @@ public abstract class Skill
         this.description = description;
     }
 
-    public bool ActivateCondition(double currentAdrenaline){
-        return currentAdrenaline>cost;
+    public bool ActivateCondition(double currentEnergy){
+        return currentEnergy>=cost;
     }
 
     public abstract void Activate(Player player);

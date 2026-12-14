@@ -208,8 +208,10 @@ public partial class Global : Node
     public void PlayerUseSkill()
     {
         Skill skill = Skills[currentSkill];
-        if (skill.ActivateCondition(Energy))
+        Player player = GetPlayer();
+        if (!skill.skillActive && !player.reloadingSkill && skill.ActivateCondition(Energy))
         {
+            skill.Activate(player);
             if (skill.relativeCost)
             {
                 Energy = 0;
@@ -218,7 +220,6 @@ public partial class Global : Node
             {
                 Energy -= skill.cost;
             }
-            skill.Activate(GetPlayer());
             energybar.Value = Energy;
         }
     }
@@ -275,7 +276,7 @@ public partial class Global : Node
 
     private void InitSkills()
     {
-        SkillFire fire = new SkillFire("Fire Dash", "Gives a movement boost to facing direction");
+        SkillFireDash fire = new SkillFireDash("Fire Dash", "Gives a movement boost to facing direction");
         Skills["Fire"] = fire;
         SkillShield shield = new SkillShield("Magic shield", "Blocks incoming damage");
         Skills["Shield"] = shield;

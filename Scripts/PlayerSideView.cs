@@ -135,7 +135,7 @@ public partial class PlayerSideView : Player
         if (threatSources > 0)
         {
             var global = GetNode<Global>("/root/Global");
-            global.PlayerRegainEnergy(10*delta*threatSources);
+            global.PlayerRegainEnergy(10*delta);
         }
     }
 

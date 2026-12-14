@@ -6,6 +6,8 @@ public partial class Player : CharacterBody2D
     protected bool attacking = false;
     public bool choosingAnAttack = false;
 
+    public bool reloadingSkill = false;
+
     private int attackDamage = 34;
     private float paralysisDuration = 0.4f;
 
@@ -96,8 +98,15 @@ public partial class Player : CharacterBody2D
 
     public void SkillTimerEnd()
     {
+        reloadingSkill = true;
         var global = GetNode<Global>("/root/Global");
         global.Skills[global.currentSkill].Deactivate(this);
+    }
+
+    public void SkillReload()
+    {
+
+        reloadingSkill = false;
     }
 
     public void DangerZoneEntered(Node2D obj)
