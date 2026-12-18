@@ -11,26 +11,22 @@ public class SkillShield : Skill
 
     public override void Activate(Player player)
     {
-        var global = player.GetNode<Global>("/root/Global");
-        duration = global.Energy/20;
-        Node2D shield = player.GetNode<Node2D>("SkillShield");
+        Node2D shield = (Node2D)player.getNode("SkillShield");
         shield.Visible = true;
-        Timer timer = player.GetNode<Timer>("SkillTimer");
+        Timer timer = (Timer)player.getNode("SkillTimer");
         timer.WaitTime = duration;
         timer.Start();
-        global.DamageTakeCooldown = true;
+        player.DamageTakeCooldown = true;
         skillActive = true;
     }
 
     public override void Deactivate(Player player)
     {
-        GD.Print("Called");
-        var global = player.GetNode<Global>("/root/Global");
-        global.DamageTakeCooldown = false;
-        Node2D skill = player.GetNode<Node2D>("SkillShield");
+        player.DamageTakeCooldown = false;
+        Node2D skill = (Node2D)player.getNode("SkillShield");
         skill.Visible = false;
         skillActive = false;
-        Timer timer = player.GetNode<Timer>("SkillReload");
+        Timer timer = (Timer)player.getNode("SkillReload");
         timer.WaitTime = 10;
         timer.Start();
     }

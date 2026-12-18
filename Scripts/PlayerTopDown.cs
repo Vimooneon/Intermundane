@@ -4,12 +4,6 @@ using System;
 public partial class PlayerTopDown : Player
 {
     public const float Speed = 400.0f;
-	
-	public override void _Ready()
-	{
-        sprite = GetNode<AnimatedSprite2D>("Sprite2D");
-        attack = GetNode<Area2D>("Scratch");
-	}
 
     public override void _PhysicsProcess(double delta)
     {
@@ -66,22 +60,7 @@ public partial class PlayerTopDown : Player
         Velocity = direction;
         MoveAndSlide();
 
-        if (Input.IsActionJustPressed("attack_choice") && !choosingAnAttack)
-        {
-            var global = GetNode<Global>("/root/Global");
-            global.ShowAttack();
-            choosingAnAttack = true;
-        }
+        AttackingPhysicsProcess(delta);
 
-        if (Input.IsActionJustPressed("attack"))
-        {
-            AttackInFront();
-        }
-
-        if (threatSources > 0)
-        {
-            var global = GetNode<Global>("/root/Global");
-            global.PlayerRegainEnergy(5*delta*threatSources);
-        }
     }
 }

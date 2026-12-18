@@ -14,9 +14,9 @@ public class SkillFireDash : Skill
 
     public override void Activate(Player player)
     {
-        Node2D fire = player.GetNode<Node2D>("SkillFire");
+        Node2D fire = (Node2D)player.getNode("SkillFire");
         fire.Visible = true;
-        Timer timer = player.GetNode<Timer>("SkillTimer");
+        Timer timer = (Timer)player.getNode("SkillTimer");
         timer.WaitTime = duration;
         timer.Start();
         Vector2 velocity = player.Velocity;
@@ -41,11 +41,11 @@ public class SkillFireDash : Skill
 
     public override void Deactivate(Player player)
     {
-        Node2D skill = player.GetNode<Node2D>("SkillFire");
+        Node2D skill = (Node2D)player.getNode("SkillFire");
         skill.Visible = false;
         player.EnableCollision();
         skillActive = false;
-        Timer timer = player.GetNode<Timer>("SkillReload");
+        Timer timer = (Timer)player.getNode("SkillReload");
         timer.WaitTime = 5;
         timer.Start();
     }

@@ -30,7 +30,6 @@ public partial class AttackChoiceUI : CanvasLayer
 
 
 		Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
-		GD.Print(direction.X + " " + direction.Y);
         if (direction.X == 1)
         {
             HealPlayer();

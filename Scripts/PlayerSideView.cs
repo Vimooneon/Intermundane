@@ -22,9 +22,7 @@ public partial class PlayerSideView : Player
  
     public override void _Ready()
     {
-        sprite = GetNode<AnimatedSprite2D>("Sprite2D");
-        attack = GetNode<Area2D>("Scratch");
-
+        base._Ready();
         camera = GetTree().Root.GetChild(1, false).GetNode<Camera2D>("Camera2D");
         camera.GlobalPosition = this.GlobalPosition;
     }
@@ -77,8 +75,6 @@ public partial class PlayerSideView : Player
             velocity.Y *= LowJumpMult;
         }
 
-
-
         // Get the input direction and handle the movement/deceleration.
         float direction = Input.GetAxis("move_left", "move_right");
         if (direction != 0 && !choosingAnAttack)
@@ -120,23 +116,7 @@ public partial class PlayerSideView : Player
         Godot.Vector2 vc = new Godot.Vector2(direction * Speed * CameraAheadMult, 0);
         camera.Position += vc;
 
-        if (Input.IsActionJustPressed("attack"))
-        {
-            AttackInFront();
-        }
-
-        if (Input.IsActionJustPressed("attack_choice") && !choosingAnAttack)
-        {
-            var global = GetNode<Global>("/root/Global");
-            global.ShowAttack();
-            choosingAnAttack = true;
-        }
-
-        if (threatSources > 0)
-        {
-            var global = GetNode<Global>("/root/Global");
-            global.PlayerRegainEnergy(10*delta);
-        }
+        AttackingPhysicsProcess(delta);
     }
 
     public void CoyteTimerEnd()

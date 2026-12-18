@@ -3,7 +3,7 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
-    protected bool attacking = false;
+    public bool attacking = false;
     public bool choosingAnAttack = false;
 
     public bool reloadingSkill = false;
@@ -13,6 +13,10 @@ public partial class Player : CharacterBody2D
 
     protected AnimatedSprite2D sprite;
     public Area2D attack;
+    protected AnimationPlayer animationPlayer;
+    protected Timer damageTimer;
+
+    public bool DamageTakeCooldown = false;
 
     public enum PlayerDirection
     {
@@ -25,6 +29,49 @@ public partial class Player : CharacterBody2D
     public PlayerDirection facingDirection = PlayerDirection.Left;
 
     public int threatSources = 0;
+
+    public override void _Ready()
+    {
+        sprite = GetNode<AnimatedSprite2D>("Sprite2D");
+        attack = GetNode<Area2D>("Scratch");
+        animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
+        damageTimer = GetNode<Timer>("DamageCooldown");
+    }
+
+    public void AttackingPhysicsProcess(double delta)
+    {
+        if (Input.IsActionJustPressed("attack"))
+        {
+            AttackInFront();
+        }
+
+        if (Input.IsActionJustPressed("attack_choice") && !choosingAnAttack)
+        {
+            var global = GetNode<Global>("/root/Global");
+            global.ShowAttack();
+            choosingAnAttack = true;
+        }
+
+        if (threatSources > 0)
+        {
+            var global = GetNode<Global>("/root/Global");
+            global.PlayerRegainEnergy(10*delta);
+        }
+    }
+
+    public void ApplyKnockback(Godot.Vector2 force){
+        Godot.Vector2 velocity = Velocity;
+        velocity.X += force.X;
+        velocity.Y += force.Y;
+        Velocity = velocity;
+    }
+
+    public void DamageCooldown(){
+        if (animationPlayer.HasAnimation("TakeDamage")) {
+            animationPlayer.Play("TakeDamage");
+        }
+        damageTimer.Start();
+    }
 
     public void OnScratchInAttackRange(Node2D obj)
     {
@@ -48,8 +95,7 @@ public partial class Player : CharacterBody2D
 
     public void DamageCooldownTimerEnd()
     {
-        var global = GetNode<Global>("/root/Global");
-        global.DamageTakeCooldown = false;
+        DamageTakeCooldown = false;
         EnableCollision();
     }
 
@@ -105,7 +151,6 @@ public partial class Player : CharacterBody2D
 
     public void SkillReload()
     {
-
         reloadingSkill = false;
     }
 
@@ -140,5 +185,10 @@ public partial class Player : CharacterBody2D
         {
             GD.Print("Wrong collider " + e);
         }
+    }
+
+    public virtual Node getNode(string name)
+    {
+        return GetNode<Node>(name);
     }
 }

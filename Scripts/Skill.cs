@@ -24,4 +24,9 @@ public abstract class Skill
     public abstract void Activate(Player player);
 
     public abstract void Deactivate(Player player);
+
+    public void DurationOnEnergy(double energy)
+    {
+        duration = energy/cost;
+    }
 }

@@ -12,8 +12,6 @@ public partial class Global : Node
     private AttackChoiceUI attackUI;
     private bool SlowDown = false;
 
-    public bool DamageTakeCooldown = false;
-
     public int PlayerMaxHP = 100;
     public int PlayerHP = 100;
     public double MaxEnergy = 100;
@@ -79,7 +77,9 @@ public partial class Global : Node
         var attackScene = (PackedScene)ResourceLoader.Load("res://Scenes/AttackChoiceUI.tscn");
         attackUI = (AttackChoiceUI)attackScene.Instantiate();
         AddChild(attackUI);
-        attackUI.HideUI();
+        SlowDown = false;
+        attackUI.Visible = false;
+		attackUI.ProcessMode = ProcessModeEnum.Disabled;
     }
 
     public void ShowAttack()
@@ -95,10 +95,7 @@ public partial class Global : Node
 		attackUI.ProcessMode = ProcessModeEnum.Disabled;
         Engine.TimeScale = 1;
         Player player = GetPlayer();
-        if (GodotObject.IsInstanceValid(player))
-        {
-            player.choosingAnAttack = false;
-        }
+        player.choosingAnAttack = false;
     }
 
     public void GotoScene(string path, bool fade) //Global function of changing scenes called from other functions, has FadeIn on new scene option
@@ -129,17 +126,11 @@ public partial class Global : Node
         //GetTree().CurrentScene = CurrentScene;
 
         //Set player location to level entrance if possible (for either side view or topdown view)
-        CharacterBody2D player = CurrentScene.GetNodeOrNull<CharacterBody2D>("Player");
-        CharacterBody2D playerTD = CurrentScene.GetNodeOrNull<CharacterBody2D>("PlayerTopDown");
+        Player player = GetPlayer();
         Marker2D Pos = CurrentScene.GetNodeOrNull<Marker2D>(name + "Entrance");
-
-        if (GodotObject.IsInstanceValid(player) && GodotObject.IsInstanceValid(Pos))
+        if (GodotObject.IsInstanceValid(Pos))
         {
             player.GlobalPosition = Pos.GlobalPosition;
-        }
-        else if (GodotObject.IsInstanceValid(playerTD) && GodotObject.IsInstanceValid(Pos))
-        {
-            playerTD.GlobalPosition = Pos.GlobalPosition;
         }
     }
 
@@ -162,11 +153,12 @@ public partial class Global : Node
 
     public void PlayerTakeDamage(int amount, Godot.Vector2 force)
     {
-        if (DamageTakeCooldown)
+        Player player = GetPlayer();
+        if (player.DamageTakeCooldown)
         {
             return;
         }
-        DamageTakeCooldown = true;
+        player.DamageTakeCooldown = true;
 
         if (PlayerHP > amount)
         {
@@ -180,29 +172,9 @@ public partial class Global : Node
         hpbar.Value = PlayerHP;
         hpbar.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
 
-        Player player = CurrentScene.GetNodeOrNull<Player>("Player");
-        if (!GodotObject.IsInstanceValid(player))
-        {
-            player = CurrentScene.GetNodeOrNull<Player>("PlayerTopDown");
-        }
-        if (GodotObject.IsInstanceValid(player))
-        {
-            ApplyKnockback(player, force);
-            DamageCooldown(player);
-            player.DisableCollision();
-        }
-    }
-
-    public void ApplyKnockback(Player player, Godot.Vector2 force){
-        Godot.Vector2 velocity = player.Velocity;
-        velocity.X += force.X;
-        velocity.Y += force.Y;
-        player.Velocity = velocity;
-    }
-
-    public void DamageCooldown(Player player){
-        player.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
-        player.GetNode<Godot.Timer>("DamageCooldown").Start();
+        player.ApplyKnockback(force);
+        player.DamageCooldown();
+        player.DisableCollision();
     }
 
     public void PlayerUseSkill()
@@ -211,9 +183,9 @@ public partial class Global : Node
         Player player = GetPlayer();
         if (!skill.skillActive && !player.reloadingSkill && skill.ActivateCondition(Energy))
         {
-            skill.Activate(player);
             if (skill.relativeCost)
             {
+                skill.DurationOnEnergy(Energy);
                 Energy = 0;
             }
             else
@@ -221,6 +193,7 @@ public partial class Global : Node
                 Energy -= skill.cost;
             }
             energybar.Value = Energy;
+            skill.Activate(player);
         }
     }
     
@@ -263,7 +236,7 @@ public partial class Global : Node
         {
             return playerTD;
         }
-        return null;
+        throw new ArgumentException("Parameter cannot be null", nameof(player));
     }
 
     //initialises player inventory, default amount of each item is set to 0
@@ -286,7 +259,6 @@ public partial class Global : Node
     {
         Player player = GetPlayer();
         Skills[currentSkill].Deactivate(player);
-        DamageTakeCooldown = false;
     }
 
     public void PlayerRegainEnergy(double amount)
