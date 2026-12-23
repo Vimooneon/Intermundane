@@ -16,7 +16,7 @@ public partial class Player : CharacterBody2D
     protected AnimationPlayer animationPlayer;
     protected Timer damageTimer;
 
-    public bool DamageTakeCooldown = false;
+    public bool ImmuneToDamage = false;
 
     public enum PlayerDirection
     {
@@ -95,7 +95,7 @@ public partial class Player : CharacterBody2D
 
     public void DamageCooldownTimerEnd()
     {
-        DamageTakeCooldown = false;
+        ImmuneToDamage = false;
         EnableCollision();
     }
 

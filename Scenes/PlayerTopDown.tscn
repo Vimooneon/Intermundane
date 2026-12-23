@@ -395,9 +395,11 @@ one_shot = true
 one_shot = true
 
 [node name="SkillShield" parent="." unique_id=624158982 instance=ExtResource("6_0munk")]
+z_index = 1
 
 [node name="SkillFire" parent="." unique_id=128745054 instance=ExtResource("7_geqw0")]
 visible = false
+z_index = 1
 
 [node name="DangerZone" type="Area2D" parent="." unique_id=1905226388]
 collision_layer = 3

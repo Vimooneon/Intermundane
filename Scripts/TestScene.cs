@@ -25,7 +25,7 @@ public partial class TestScene : Node2D
 #endif
     // If we don't need to run tests, we can just switch to the game scene.
     var global = GetNode<Global>("/root/Global");
-    global.GotoScene("res://Scenes/Side_level_1.tscn", false);
+    global.GotoScene("res://Scenes/Title_screen.tscn", false);
   }
 
 #if DEBUG

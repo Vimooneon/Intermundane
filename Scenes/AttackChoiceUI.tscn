@@ -79,7 +79,8 @@ offset_right = -305.0
 offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Fire
+text = "Fire Dash
+
 "
 metadata/_edit_use_anchors_ = true
 

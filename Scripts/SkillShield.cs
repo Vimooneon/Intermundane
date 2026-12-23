@@ -16,13 +16,13 @@ public class SkillShield : Skill
         Timer timer = (Timer)player.getNode("SkillTimer");
         timer.WaitTime = duration;
         timer.Start();
-        player.DamageTakeCooldown = true;
+        player.ImmuneToDamage = true;
         skillActive = true;
     }
 
     public override void Deactivate(Player player)
     {
-        player.DamageTakeCooldown = false;
+        player.ImmuneToDamage = false;
         Node2D skill = (Node2D)player.getNode("SkillShield");
         skill.Visible = false;
         skillActive = false;

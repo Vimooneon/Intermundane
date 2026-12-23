@@ -7,7 +7,7 @@ public partial class Enemy : CharacterBody2D
 {
     [Export] public int Speed = 300;
 	public int direction = 1;
-    public bool DamageTakeCooldown = false;
+    public bool ImmuneToDamage = false;
 
     public bool Alive = true;
     public bool Exhausted = false;
@@ -22,11 +22,11 @@ public partial class Enemy : CharacterBody2D
 
     public void EnemyTakeDamage(int amount, float paralyzed_time)
 	{
-		if (DamageTakeCooldown)
+		if (ImmuneToDamage)
 		{
 			return;
 		}
-		DamageTakeCooldown = true;
+		ImmuneToDamage = true;
 
 		if (Health > amount)
 		{
@@ -50,7 +50,7 @@ public partial class Enemy : CharacterBody2D
     public void DamageCooldownTimerEnd()
     {
         //Engine.TimeScale = 1;
-        DamageTakeCooldown = false;
+        ImmuneToDamage = false;
     }
 
     public void ParalyzedCooldownTimerEnd()

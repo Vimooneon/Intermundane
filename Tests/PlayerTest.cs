@@ -41,10 +41,10 @@ public class PlayerTest : TestClass
     {
         var global = TestScene.GetNode<Global>("/root/Global");
         global.PlayerHP.ShouldBe(100);
-        player.DamageTakeCooldown.ShouldBe(false);
+        player.ImmuneToDamage.ShouldBe(false);
         global.PlayerTakeDamage(10, new Vector2(0, 0));
         global.PlayerHP.ShouldBe(90);
-        player.DamageTakeCooldown.ShouldBe(true);
+        player.ImmuneToDamage.ShouldBe(true);
     }
 
   [CleanupAll]

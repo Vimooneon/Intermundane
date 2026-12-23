@@ -32,7 +32,7 @@ public partial class Global : Node
         Viewport root = GetTree().Root;
         // Using a negative index counts from the end, so this gets the last child node of `root`.
         CurrentScene = root.GetChild(-1);
-        InitialiseGame();
+        
     }
 
     public void InitialiseGame()
@@ -99,8 +99,7 @@ public partial class Global : Node
     }
 
     public void GotoScene(string path, bool fade) //Global function of changing scenes called from other functions, has FadeIn on new scene option
-    {
-        ResetPlayerState();
+    {        
         if (fade)
         {
             GotoSceneFader(path);
@@ -154,11 +153,11 @@ public partial class Global : Node
     public void PlayerTakeDamage(int amount, Godot.Vector2 force)
     {
         Player player = GetPlayer();
-        if (player.DamageTakeCooldown)
+        if (player.ImmuneToDamage)
         {
             return;
         }
-        player.DamageTakeCooldown = true;
+        player.ImmuneToDamage = true;
 
         if (PlayerHP > amount)
         {
@@ -219,7 +218,6 @@ public partial class Global : Node
         GotoScene("res://Scenes/Side_level_1.tscn", true); //To Do: replace with data from last save
         await ToSignal(_faderAnim, "animation_finished");
         gameOver.Visible = false;
-        ResetPlayerState();
         PlayerHP = 100;
         hpbar.Value = PlayerHP;
     }
@@ -253,12 +251,6 @@ public partial class Global : Node
         Skills["Fire"] = fire;
         SkillShield shield = new SkillShield("Magic shield", "Blocks incoming damage");
         Skills["Shield"] = shield;
-    }
-
-    public void ResetPlayerState()
-    {
-        Player player = GetPlayer();
-        Skills[currentSkill].Deactivate(player);
     }
 
     public void PlayerRegainEnergy(double amount)
