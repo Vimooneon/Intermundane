@@ -7,11 +7,13 @@ public partial class SkillInteraction : Node2D
     public double paralysisDuration;
 
     private Skill skill;
+    private Player player;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
     {
         var global = GetNode<Global>("/root/Global");
         skill = global.Skills[global.currentSkill];
+        player = global.GetPlayer();
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -29,7 +31,7 @@ public partial class SkillInteraction : Node2D
                 if (name.Contains("Enemy") || name.Contains("enemy"))
                 {
                     Enemy enmy = (Enemy)obj;
-                    enmy.EnemyTakeDamage(skill.damage, skill.paralysisDuration);
+                    enmy.EnemyTakeDamage(skill.damage, skill.paralysisDuration, player.getForce());
                 }
             }
         }

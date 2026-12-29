@@ -19,7 +19,8 @@ texture_region_size = Vector2i(47, 47)
 
 [sub_resource type="TileSet" id="TileSet_jide4"]
 tile_size = Vector2i(47, 47)
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
+physics_layer_0/collision_mask = 3
 sources/1 = SubResource("TileSetAtlasSource_2ke8o")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vt6hs"]

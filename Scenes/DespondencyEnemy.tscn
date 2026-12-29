@@ -93,6 +93,9 @@ _data = {
 &"scratch": SubResource("Animation_rrv8s")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_0rj5j"]
+radius = 294.01532
+
 [node name="despondencyEnemy" type="CharacterBody2D" unique_id=1422007589]
 collision_layer = 2
 collision_mask = 2
@@ -140,7 +143,6 @@ texture_under = ExtResource("4_0rj5j")
 texture_progress = ExtResource("5_arhad")
 
 [node name="EnergyBar" type="TextureProgressBar" parent="." unique_id=949669716]
-visible = false
 offset_left = -52.0
 offset_top = -72.0
 offset_right = 300.0
@@ -153,5 +155,12 @@ texture_under = ExtResource("4_0rj5j")
 texture_progress = ExtResource("5_arhad")
 tint_progress = Color(3.1230943, 3.4001231, 0, 1)
 
+[node name="DetectionRange" type="Area2D" parent="." unique_id=2091229535]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" unique_id=1427287327]
+shape = SubResource("CircleShape2D_0rj5j")
+
 [connection signal="timeout" from="DamageCooldown" to="." method="DamageCooldownTimerEnd"]
 [connection signal="timeout" from="ParalyzedCooldown" to="." method="ParalyzedCooldownTimerEnd"]
+[connection signal="body_entered" from="DetectionRange" to="." method="OnDetected"]
+[connection signal="body_exited" from="DetectionRange" to="." method="OnUndetected"]

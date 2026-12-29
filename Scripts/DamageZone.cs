@@ -28,7 +28,8 @@ public partial class DamageZone : Area2D
             {
                 return;
             }
-            force = new Godot.Vector2(enmy.Speed * enmy.direction * 3, 0);
+            force = enmy.direction*enmy.Knockback;
+            enmy.Paralysis(0.3f);
         }
         try
         {

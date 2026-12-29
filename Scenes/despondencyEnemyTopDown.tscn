@@ -94,7 +94,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vt6hs"]
-radius = 352.0
+radius = 294.01532
 
 [node name="despondencyEnemyTopDown" type="CharacterBody2D" unique_id=4665380]
 collision_layer = 2
@@ -151,6 +151,12 @@ scale = Vector2(0.3, 0.3)
 value = 100.0
 texture_under = ExtResource("4_vryen")
 texture_progress = ExtResource("5_idgwv")
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1372920689]
+target_position = Vector2(-68, 0)
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1777258463]
+target_position = Vector2(64, 0)
 
 [connection signal="timeout" from="DamageCooldown" to="." method="DamageCooldownTimerEnd"]
 [connection signal="timeout" from="ParalyzedCooldown" to="." method="ParalyzedCooldownTimerEnd"]

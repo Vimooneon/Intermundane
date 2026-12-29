@@ -33,6 +33,7 @@ public partial class Global : Node
         // Using a negative index counts from the end, so this gets the last child node of `root`.
         CurrentScene = root.GetChild(-1);
         
+        InitialiseGame(); //for testing purposes
     }
 
     public void InitialiseGame()
@@ -159,21 +160,19 @@ public partial class Global : Node
         }
         player.ImmuneToDamage = true;
 
-        if (PlayerHP > amount)
-        {
-            PlayerHP -= amount;
-        }
-        else
+        PlayerHP -= amount;
+
+        if (PlayerHP <= 0)
         {
             PlayerHP = 0;
             RestartGame();
+            return;
         }
         hpbar.Value = PlayerHP;
         hpbar.GetNode<AnimationPlayer>("AnimationPlayer").Play("TakeDamage");
 
         player.ApplyKnockback(force);
         player.DamageCooldown();
-        player.DisableCollision();
     }
 
     public void PlayerUseSkill()

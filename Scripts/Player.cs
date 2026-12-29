@@ -3,6 +3,8 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
+    public const float Knockback = 600;
+
     public bool attacking = false;
     public bool choosingAnAttack = false;
 
@@ -82,8 +84,9 @@ public partial class Player : CharacterBody2D
                 string name = obj.Name;
                 if (name.Contains("Enemy") || name.Contains("enemy"))
                 {
+                    Vector2 force = getForce();
                     Enemy enmy = (Enemy)obj;
-                    enmy.EnemyTakeDamage(attackDamage, paralysisDuration);
+                    enmy.EnemyTakeDamage(attackDamage, paralysisDuration, force);
                 }
             }
         }
@@ -96,7 +99,6 @@ public partial class Player : CharacterBody2D
     public void DamageCooldownTimerEnd()
     {
         ImmuneToDamage = false;
-        EnableCollision();
     }
 
     public async void AttackInFront()
@@ -130,13 +132,13 @@ public partial class Player : CharacterBody2D
         attack.Position = new Godot.Vector2(pos.X, pos.Y); //resets attack offset
     }
 
-    public void DisableCollision()
+    public void DisableEnemyCollision()
     {
         SetCollisionLayerValue(2, false);
         SetCollisionMaskValue(2, false);
     }
 
-    public void EnableCollision()
+    public void EnableEnemyCollision()
     {
         SetCollisionLayerValue(2, true);
         SetCollisionMaskValue(2, true);
@@ -190,5 +192,24 @@ public partial class Player : CharacterBody2D
     public virtual Node getNode(string name)
     {
         return GetNode<Node>(name);
+    }
+
+    public Vector2 getForce()
+    {
+        Vector2 force = new Vector2(0, 0);
+        if (facingDirection == PlayerDirection.Right)
+        {
+            force.X = Knockback;
+        } else if (facingDirection == PlayerDirection.Up)
+        {
+            force.Y = -Knockback;
+        } else if (facingDirection == PlayerDirection.Down)
+        {
+            force.Y = Knockback;
+        } else
+        {
+            force.X = -Knockback;
+        }
+        return force;
     }
 }

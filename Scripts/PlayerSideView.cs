@@ -92,7 +92,7 @@ public partial class PlayerSideView : Player
                 velocity.X += direction * SpeedIncrease * (float)delta;
             }
             // Flip the sprite based on the direction.
-            bool isLeft = velocity.X < 0;
+            bool isLeft = direction < 0;
             sprite.FlipH = !isLeft;
             if (isLeft)
             {

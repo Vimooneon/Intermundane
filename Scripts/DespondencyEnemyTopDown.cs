@@ -4,15 +4,22 @@ using System;
 public partial class DespondencyEnemyTopDown : Enemy
 {
 	private Sprite2D sprite2d;
-	private bool Detected = false;
+
+	private RayCast2D ray_right;
+	private RayCast2D ray_left;
+
+	private const float SlowerInTopDown = 1.5f;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		CheckIfEnemyDefeated();
+		ray_right = this.GetNode<RayCast2D>("RayCastRight");
+		ray_left = this.GetNode<RayCast2D>("RayCastLeft");
 		sprite2d = this.GetNode<Sprite2D>("Sprite2D");
 		hpbar = this.GetNode<TextureProgressBar>("HealthBar");
 		energybar = this.GetNode<TextureProgressBar>("EnergyBar");
+		direction = new Vector2(1, 0);
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,52 +30,30 @@ public partial class DespondencyEnemyTopDown : Enemy
 			Exhausted = true;
 		}
 		
-		if (Alive && !Paralyzed && Detected && !Exhausted)
+		if (Alive && !Paralyzed && !Exhausted)
 		{
-			var global = GetNode<Global>("/root/Global");
-			Vector2 currentAgentPosition = GlobalTransform.Origin;
-			Velocity = currentAgentPosition.DirectionTo(global.GetPlayer().Position) * Speed;
-			MoveAndSlide();
-			Energy -= delta;
-			energybar.Value = Energy;
-		}
-		else if (Alive && Paralyzed) //knockback mechanic, pushes enemy to opposite direction unless it colides with something
-		{
-			var global = GetNode<Global>("/root/Global");
-			Vector2 currentAgentPosition = GlobalTransform.Origin;
-			Velocity = currentAgentPosition.DirectionTo(global.GetPlayer().Position) * -Speed;
-			MoveAndSlide();
-		}
-		
-	}
-
-	public void OnDetected(Node2D obj)
-	{
-		try
-		{
-			if (obj.Name == "Player" || obj.Name == "PlayerTopDown")
+			if (Detected)
 			{
-				Detected = true;
-			}
-		}
-		catch (Exception e)
-		{
-			GD.Print("Wrong collider " + e);
-		}
-	}
-
-	public void OnUndetected(Node2D obj)
-	{
-		try
-		{
-			if (obj.Name == "Player" || obj.Name == "PlayerTopDown")
+				var global = GetNode<Global>("/root/Global");
+				Vector2 currentAgentPosition = GlobalTransform.Origin;
+				direction = currentAgentPosition.DirectionTo(global.GetPlayer().Position);
+				direction = direction.Normalized();
+				Energy -= delta;
+				energybar.Value = Energy;
+			}else
 			{
-				Detected = false;
+				if (ray_right.IsColliding())
+				{
+					direction.X = -1;
+				}
+				if (ray_left.IsColliding())
+				{
+					direction.X = 1;
+				}
 			}
+			sprite2d.FlipH = direction.X>0;
+			Velocity = direction*Speed/SlowerInTopDown;
 		}
-		catch (Exception e)
-		{
-			GD.Print("Wrong collider " + e);
-		}
+		MoveAndSlide();
 	}
 }

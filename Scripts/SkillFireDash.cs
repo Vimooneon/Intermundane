@@ -35,7 +35,7 @@ public class SkillFireDash : Skill
         }
         player.Velocity = velocity;
         player.MoveAndSlide();
-        player.DisableCollision();
+        player.DisableEnemyCollision();
         skillActive = true;
     }
 
@@ -43,7 +43,7 @@ public class SkillFireDash : Skill
     {
         Node2D skill = (Node2D)player.getNode("SkillFire");
         skill.Visible = false;
-        player.EnableCollision();
+        player.EnableEnemyCollision();
         skillActive = false;
         Timer timer = (Timer)player.getNode("SkillReload");
         timer.WaitTime = 5;
