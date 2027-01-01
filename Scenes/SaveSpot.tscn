@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c883yux82bes2"]
+
+[ext_resource type="Script" uid="uid://vbdtpqbj5csg" path="res://Scripts/SaveSpot.cs" id="1_5l2px"]
+[ext_resource type="Texture2D" uid="uid://blhka482uxe5a" path="res://Arts/SaveThing.png" id="1_7aus3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5l2px"]
+size = Vector2(236.25, 169.75)
+
+[node name="SaveSpot" type="Node2D" unique_id=248101097]
+script = ExtResource("1_5l2px")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1893371097]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_7aus3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=396765537]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=402679616]
+shape = SubResource("RectangleShape2D_5l2px")
+
+[connection signal="body_entered" from="Area2D" to="." method="OnSafeZoneEntered"]
+[connection signal="body_exited" from="Area2D" to="." method="OnSafeZoneLeft"]

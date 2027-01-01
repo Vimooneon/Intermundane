@@ -6,8 +6,6 @@ using System;
 
 public class PlayerTest : TestClass
 {
-  private readonly ILog _log = new Log(nameof(ExampleTest), new TraceWriter());
-
   private Player player = default!;
   private Area2D attackArea = default!;
   private AnimatedSprite2D playerSprite = default!;

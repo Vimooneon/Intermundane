@@ -20,6 +20,7 @@ public partial class Player : CharacterBody2D
 
     public bool ImmuneToDamage = false;
 
+    public bool InSafeZoneRange = false;
     public enum PlayerDirection
     {
         Right,
@@ -38,6 +39,11 @@ public partial class Player : CharacterBody2D
         attack = GetNode<Area2D>("Scratch");
         animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
         damageTimer = GetNode<Timer>("DamageCooldown");
+    }
+
+    public void SavingPhysicsProcess()
+    {
+        
     }
 
     public void AttackingPhysicsProcess(double delta)

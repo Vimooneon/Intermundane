@@ -48,7 +48,7 @@ public partial class AttackChoiceUI : CanvasLayer
 	public void HideUI()
 	{
 		var global = GetNode<Global>("/root/Global");
-		global.resetAttack();
+		global.ResetAttack();
 	}
 
 
@@ -63,7 +63,7 @@ public partial class AttackChoiceUI : CanvasLayer
 	{
 		var global = GetNode<Global>("/root/Global");
 		global.PlayerHeal(20);
-		global.resetAttack();
+		global.ResetAttack();
 		
 	}
 
@@ -72,7 +72,7 @@ public partial class AttackChoiceUI : CanvasLayer
 		var global = GetNode<Global>("/root/Global");
 		global.currentSkill="Shield";
 		global.PlayerUseSkill();
-		global.resetAttack();
+		global.ResetAttack();
 	}
 
 	public void SkillFire()
@@ -80,6 +80,6 @@ public partial class AttackChoiceUI : CanvasLayer
 		var global = GetNode<Global>("/root/Global");
 		global.currentSkill="Fire";
 		global.PlayerUseSkill();
-		global.resetAttack();
+		global.ResetAttack();
 	}
 }

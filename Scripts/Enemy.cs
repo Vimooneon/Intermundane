@@ -64,6 +64,7 @@ public partial class Enemy : CharacterBody2D
         this.Position = this.Position - direction * Speed / 8;
         await ToSignal(anim, "animation_finished");
         this.ProcessMode = ProcessModeEnum.Disabled;
+        this.QueueFree();
 
         var global = GetNode<Global>("/root/Global");
         var character_id = global.CurrentScene.Name +this.Name;
@@ -81,6 +82,7 @@ public partial class Enemy : CharacterBody2D
 		{
 			this.Visible = false;
 			this.ProcessMode = ProcessModeEnum.Disabled;
+            this.QueueFree();
 		}
     }
 

@@ -7,7 +7,6 @@ using System;
 
 public class SkillTest : TestClass
 {
-  private readonly ILog _log = new Log(nameof(ExampleTest), new TraceWriter());
   private Skill skill = default!;
   //private SkillFireDash fire = default!;
   //private SkillShield shield = default!;

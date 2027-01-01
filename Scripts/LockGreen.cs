@@ -42,13 +42,15 @@ public partial class LockGreen : StaticBody2D
 	
 	private async void UnlockDoor()
 	{
+		var global = GetNode<Global>("/root/Global");
+		global.RemoveOnMap[this.Name] = true;
+
 		AnimationPlayer anim = this.GetNode<AnimationPlayer>("AnimationPlayer");
 		anim.Play("DoorUnlock");
         // Wait for fade-out animation to finish
         await ToSignal(anim, "animation_finished");
-		this.ProcessMode = ProcessModeEnum.Disabled;
 
-		var global = GetNode<Global>("/root/Global");
-		global.RemoveOnMap[this.Name] = true;
+		this.ProcessMode = ProcessModeEnum.Disabled;
+		this.QueueFree();
     }
 }

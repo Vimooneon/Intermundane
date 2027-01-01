@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://be6fb7idvhpw7" path="res://Arts/DesponyChibi1.png" id="1_ifo8i"]
 [ext_resource type="Script" uid="uid://cdgqtjupruvt0" path="res://Scripts/DespondencyEnemyTopDown.cs" id="1_xfdhx"]
-[ext_resource type="PackedScene" uid="uid://dqfb1j7adpv3n" path="res://Scenes/Damage_zone.tscn" id="2_xfdhx"]
+[ext_resource type="PackedScene" uid="uid://dqfb1j7adpv3n" path="res://Scenes/DamageZone.tscn" id="2_xfdhx"]
 [ext_resource type="Texture2D" uid="uid://d2d6hyfn2hs3u" path="res://Arts/EmptyPallet.png" id="4_vryen"]
 [ext_resource type="Texture2D" uid="uid://cayowx6vay51i" path="res://Arts/HpPallet.png" id="5_idgwv"]
 
@@ -96,7 +96,7 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_vt6hs"]
 radius = 294.01532
 
-[node name="despondencyEnemyTopDown" type="CharacterBody2D" unique_id=4665380]
+[node name="DespondencyEnemyTopDown" type="CharacterBody2D" unique_id=4665380]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_xfdhx")

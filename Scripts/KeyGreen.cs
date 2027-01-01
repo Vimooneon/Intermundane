@@ -12,6 +12,7 @@ public partial class KeyGreen : Area2D
         {
             this.Visible = false;
             this.ProcessMode = ProcessModeEnum.Disabled;
+            this.QueueFree();
         }
     }
 
@@ -26,11 +27,7 @@ public partial class KeyGreen : Area2D
         {
             if (obj.Name == "Player" || obj.Name == "PlayerTopDown")
             {
-                var global = GetNode<Global>("/root/Global");
-                global.Inventory["KeyGreen"].add();
-                global.RemoveOnMap["KeyGreen"] = true;
-                AnimationPlayer anim = this.GetNode<AnimationPlayer>("AnimationPlayer");
-                anim.Play("KeyPickup");
+                CollectKey();
             }
         }
         catch (Exception e)
@@ -38,5 +35,17 @@ public partial class KeyGreen : Area2D
             GD.Print("Wrong collider " + e);
         }
 
+    }
+
+    private async void CollectKey()
+	{
+		var global = GetNode<Global>("/root/Global");
+        global.Inventory["KeyGreen"].add();
+        global.RemoveOnMap["KeyGreen"] = true;
+        AnimationPlayer anim = this.GetNode<AnimationPlayer>("AnimationPlayer");
+        anim.Play("KeyPickup");
+        await ToSignal(anim, "animation_finished");
+        this.ProcessMode = ProcessModeEnum.Disabled;
+        this.QueueFree();
     }
 }

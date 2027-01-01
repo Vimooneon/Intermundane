@@ -13,7 +13,7 @@ public partial class NextRoom : Area2D
             if (obj.Name == "Player" || obj.Name == "PlayerTopDown")
             {
                 var global = GetNode<Global>("/root/Global");
-                global.GotoScene("res://Scenes/"+this.Name+".tscn", ModeSwap);
+                global.GotoGameScene("res://Scenes/"+this.Name+".tscn", ModeSwap);
             }
         }
         catch (Exception e)

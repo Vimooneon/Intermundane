@@ -76,32 +76,24 @@ public partial class PlayerSideView : Player
         }
 
         // Get the input direction and handle the movement/deceleration.
-        float direction = Input.GetAxis("move_left", "move_right");
-        if (direction != 0 && !choosingAnAttack)
+        Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+        if (direction.X != 0 && !choosingAnAttack)
         {
-            if (Jumping && direction * velocity.X < Speed * JumpAccel) //starting speed when jumping
+            if (Jumping && direction.X * velocity.X < Speed * JumpAccel) //starting speed when jumping
             {
-                velocity.X += direction * Speed * JumpAccel;
+                velocity.X += direction.X * Speed * JumpAccel;
             }
-            else if (direction * velocity.X < Speed) //starting speed when walking
+            else if (direction.X * velocity.X < Speed) //starting speed when walking
             {
-                velocity.X += direction * Speed;
+                velocity.X += direction.X * Speed;
             }
-            else if (direction * velocity.X < MaxSpeed) //speed is increased until reached max speed
+            else if (direction.X * velocity.X < MaxSpeed) //speed is increased until reached max speed
             {
-                velocity.X += direction * SpeedIncrease * (float)delta;
+                velocity.X += direction.X * SpeedIncrease * (float)delta;
             }
             // Flip the sprite based on the direction.
-            bool isLeft = direction < 0;
+            bool isLeft = direction.X < 0;
             sprite.FlipH = !isLeft;
-            if (isLeft)
-            {
-                facingDirection = PlayerDirection.Left;
-            }
-            else
-            {
-                facingDirection = PlayerDirection.Right;
-            }
         }
         else
         {
@@ -111,9 +103,26 @@ public partial class PlayerSideView : Player
         Velocity = velocity;
         MoveAndSlide();
 
+        if (direction.X > 0)
+        {
+            facingDirection = PlayerDirection.Right;
+        }
+        if (direction.X < 0)
+        {
+            facingDirection = PlayerDirection.Left;
+        }
+        if (direction.Y > 0)
+        {
+            facingDirection = PlayerDirection.Down;
+        }
+        if (direction.Y < 0)
+        {
+            facingDirection = PlayerDirection.Up;
+        }
+
         //updates camera position to character position + moves it a bit forward (player can see a bit ahead in direction they move)
         camera.GlobalPosition = this.GlobalPosition;
-        Godot.Vector2 vc = new Godot.Vector2(direction * Speed * CameraAheadMult, 0);
+        Godot.Vector2 vc = direction * (Speed * CameraAheadMult);
         camera.Position += vc;
 
         AttackingPhysicsProcess(delta);

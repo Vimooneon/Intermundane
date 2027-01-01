@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Threading.Tasks;
 
 public partial class Global : Node
 {
@@ -10,6 +11,8 @@ public partial class Global : Node
     private TextureProgressBar hpbar;
     private TextureProgressBar energybar;
     private AttackChoiceUI attackUI;
+    private PauseMenuUI pauseUI;
+    private CanvasLayer HPUI;
     private bool SlowDown = false;
 
     public int PlayerMaxHP = 100;
@@ -32,8 +35,9 @@ public partial class Global : Node
         Viewport root = GetTree().Root;
         // Using a negative index counts from the end, so this gets the last child node of `root`.
         CurrentScene = root.GetChild(-1);
-        
-        InitialiseGame(); //for testing purposes
+        InitialiseGame();
+        HideGameOverlays();
+        ShowGameOverlays(); //for testing purposes
     }
 
     public void InitialiseGame()
@@ -43,6 +47,7 @@ public partial class Global : Node
         InitAttack();
         InitInventory();
         InitSkills();
+        InitPause();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -50,6 +55,10 @@ public partial class Global : Node
         if (SlowDown && Engine.TimeScale>0.1)
         {
             Engine.TimeScale -= delta*3;
+        }
+        if (Input.IsActionJustPressed("pause") && ((String)CurrentScene.Name).Contains("Level"))
+        {
+            Pause();
         }
     }
 
@@ -67,10 +76,10 @@ public partial class Global : Node
     private void InitHP()
     {
         var hpScene = (PackedScene)ResourceLoader.Load("res://Scenes/PapercutHP.tscn");
-        var scene = (CanvasLayer)hpScene.Instantiate();
-        AddChild(scene);
-        hpbar = scene.GetNode<TextureProgressBar>("hpProgressBar");
-        energybar = scene.GetNode<TextureProgressBar>("energyProgressBar");
+        HPUI = (CanvasLayer)hpScene.Instantiate();
+        AddChild(HPUI);
+        hpbar = HPUI.GetNode<TextureProgressBar>("hpProgressBar");
+        energybar = HPUI.GetNode<TextureProgressBar>("energyProgressBar");
     }
 
     private void InitAttack()
@@ -89,7 +98,7 @@ public partial class Global : Node
         attackUI.ShowUp();
     }
 
-    public void resetAttack()
+    public void ResetAttack()
     {
         SlowDown = false;
         attackUI.Visible = false;
@@ -99,7 +108,33 @@ public partial class Global : Node
         player.choosingAnAttack = false;
     }
 
-    public void GotoScene(string path, bool fade) //Global function of changing scenes called from other functions, has FadeIn on new scene option
+    private void InitPause()
+    {
+        var pauseScene = (PackedScene)ResourceLoader.Load("res://Scenes/PauseMenuUI.tscn");
+        pauseUI = (PauseMenuUI)pauseScene.Instantiate();
+        AddChild(pauseUI);
+        pauseUI.Visible = false;
+		pauseUI.ProcessMode = ProcessModeEnum.WhenPaused;
+    }
+
+    public void Pause()
+    {
+        CurrentScene.GetTree().Paused=true;
+        pauseUI.ShowUp();
+    }
+
+    public void Unpause()
+    {
+        pauseUI.Visible = false;
+        CurrentScene.GetTree().Paused = false;
+    }
+
+    public void GotoMenuScene(string path) //Global function of changing scenes for menu
+    {        
+        CallDeferred(MethodName.DeferredGotoScene, path, false);
+    }
+
+    public void GotoGameScene(string path, bool fade) //Global function of changing game scenes called from other functions, has FadeIn on new scene option
     {        
         if (fade)
         {
@@ -107,12 +142,12 @@ public partial class Global : Node
         }
         else
         {
-            CallDeferred(MethodName.DeferredGotoScene, path);
+            CallDeferred(MethodName.DeferredGotoScene, path, true);
         }
     }
 
     //The current scene may still be active so the scene deletion is deferred
-    public void DeferredGotoScene(string path)
+    public void DeferredGotoScene(string path, bool hasPlayer)
     {
         var name = CurrentScene.Name;
 
@@ -122,15 +157,20 @@ public partial class Global : Node
         CurrentScene = nextScene.Instantiate();
         GetTree().Root.AddChild(CurrentScene);
 
-        // Optionally, to make it compatible with the SceneTree.change_scene_to_file() API.
-        //GetTree().CurrentScene = CurrentScene;
-
-        //Set player location to level entrance if possible (for either side view or topdown view)
-        Player player = GetPlayer();
-        Marker2D Pos = CurrentScene.GetNodeOrNull<Marker2D>(name + "Entrance");
-        if (GodotObject.IsInstanceValid(Pos))
+        if (hasPlayer)
         {
-            player.GlobalPosition = Pos.GlobalPosition;
+            //Set player location to level entrance if possible (for either side view or topdown view)
+            Player player = GetPlayer();
+            Marker2D Pos = CurrentScene.GetNodeOrNull<Marker2D>(name + "Entrance");
+            if (GodotObject.IsInstanceValid(Pos))
+            {
+                player.GlobalPosition = Pos.GlobalPosition;
+            }
+            ShowGameOverlays();
+        }
+        else
+        {
+            HideGameOverlays();
         }
     }
 
@@ -144,7 +184,7 @@ public partial class Global : Node
         await ToSignal(_faderAnim, "animation_finished");
 
         // Change scene
-        CallDeferred(MethodName.DeferredGotoScene, path);
+        CallDeferred(MethodName.DeferredGotoScene, path, true);
 
         _faderAnim.Play("FadeIn");
         await ToSignal(_faderAnim, "animation_finished");
@@ -214,7 +254,7 @@ public partial class Global : Node
     {
         var gameOver = _fader.GetNode<Label>("Label");
         gameOver.Visible = true;
-        GotoScene("res://Scenes/Side_level_1.tscn", true); //To Do: replace with data from last save
+        GotoMenuScene("res://Scenes/TitleScreen.tscn");
         await ToSignal(_faderAnim, "animation_finished");
         gameOver.Visible = false;
         PlayerHP = 100;
@@ -263,5 +303,72 @@ public partial class Global : Node
             Energy = MaxEnergy;
         }
         energybar.Value = Energy;
+    }
+
+    public void HideGameOverlays()
+    {
+        HPUI.Visible = false;
+    }
+    public void ShowGameOverlays()
+    {
+        HPUI.Visible = true;
+    }
+
+    public void Save()
+    {
+        using var saveFile = FileAccess.Open("user://savegame.save", FileAccess.ModeFlags.Write);
+
+        var gameData = SaveData();
+        var jsonString = Json.Stringify(gameData);
+
+        saveFile.StoreLine(jsonString);
+    }
+
+    private Godot.Collections.Dictionary<string, Variant> SaveData()
+    {
+        Player player = GetPlayer();
+        return new Godot.Collections.Dictionary<string, Variant>()
+        {
+            { "Scene", CurrentScene.Name },
+            { "CurrentHealth", PlayerHP },
+            { "MaxHealth", PlayerMaxHP },
+            { "Energy", Energy },
+            { "MaxEnergy", MaxEnergy },
+            { "CurrentSkill", currentSkill }
+        };
+    }
+
+    public async Task LoadSave()
+    {
+        if (!FileAccess.FileExists("user://savegame.save"))
+        {
+            return; // Error! We don't have a save to load.
+        }
+
+        // Load the file line by line and process that dictionary to restore the object it represents.
+        using var saveFile = FileAccess.Open("user://savegame.save", FileAccess.ModeFlags.Read);
+
+        while (saveFile.GetPosition() < saveFile.GetLength())
+        {
+            var jsonString = saveFile.GetLine();
+
+            // Creates the helper class to interact with JSON.
+            var json = new Json();
+            var parseResult = json.Parse(jsonString);
+            if (parseResult != Error.Ok)
+            {
+                GD.Print($"JSON Parse Error: {json.GetErrorMessage()} in {jsonString} at line {json.GetErrorLine()}");
+                continue;
+            }
+
+            // Get the data from the JSON object.
+            var gameData = new Godot.Collections.Dictionary<string, Variant>((Godot.Collections.Dictionary)json.Data);
+            GotoGameScene("res://Scenes/"+(string)gameData["Scene"]+".tscn",true);
+            PlayerHP = (int)gameData["CurrentHealth"];
+            PlayerMaxHP = (int)gameData["MaxHealth"];
+            Energy = (double)gameData["Energy"];
+            MaxEnergy = (double)gameData["MaxEnergy"];
+            currentSkill = (string)gameData["CurrentSkill"];
+        }
     }
 }

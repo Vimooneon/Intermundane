@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://brkyn7yi6wf71"]
+
+[ext_resource type="Script" uid="uid://bxghamo4u7i70" path="res://Scripts/PauseMenuUI.cs" id="1_7c5dy"]
+
+[node name="Pause menu" type="CanvasLayer" unique_id=56606293]
+layer = 3
+script = ExtResource("1_7c5dy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=246841956]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.2383044, 0.32219714, 0.3817827, 1)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1917386947]
+layout_mode = 0
+offset_left = 583.0
+offset_top = 131.0
+offset_right = 641.0
+offset_bottom = 154.0
+scale = Vector2(2, 2)
+text = "Paused"
+
+[node name="Save" type="Button" parent="." unique_id=1930669325]
+anchors_preset = -1
+anchor_left = 0.5265625
+anchor_top = 0.4722222
+anchor_right = 0.5726563
+anchor_bottom = 0.5069444
+offset_left = -88.0
+offset_top = -125.0
+offset_right = -45.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Save
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Back" type="Button" parent="." unique_id=773857789]
+anchors_preset = -1
+anchor_left = 0.48200002
+anchor_top = 0.47200003
+anchor_right = 0.518
+anchor_bottom = 0.528
+offset_left = -30.960022
+offset_top = -31.840027
+offset_right = 29.95996
+offset_bottom = -15.160004
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back
+"
+
+[node name="Menu" type="Button" parent="." unique_id=2089120179]
+anchors_preset = -1
+anchor_left = 0.48200002
+anchor_top = 0.47200003
+anchor_right = 0.518
+anchor_bottom = 0.528
+offset_left = -30.960022
+offset_top = 54.159973
+offset_right = 29.95996
+offset_bottom = 70.84
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back to main menu
+"
+
+[connection signal="pressed" from="Save" to="." method="Save"]
+[connection signal="pressed" from="Back" to="." method="Unpause"]
+[connection signal="pressed" from="Menu" to="." method="MainMenu"]

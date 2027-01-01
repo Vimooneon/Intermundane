@@ -17,8 +17,6 @@ public partial class Play : Button
 	public void buttonPress()
 	{
 		var global = GetNode<Global>("/root/Global");
-		
-		global.InitialiseGame();
-        global.GotoScene("res://Scenes/Side_level_1.tscn", true);
+        global.GotoGameScene("res://Scenes/SideLevel1.tscn", true);
 	}
 }

@@ -6,7 +6,6 @@ using System;
 
 public class ItemTest : TestClass
 {
-  private readonly ILog _log = new Log(nameof(ExampleTest), new TraceWriter());
 
   private Item item = default!;
 

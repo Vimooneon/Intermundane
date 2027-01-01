@@ -23,11 +23,6 @@ public partial class DespondencyEnemySideView : Enemy
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if (Energy <= 0) //enemy enters exhausted state when out of energy, and stops moving
-		{
-			Exhausted = true;
-		}
-
 		if (Alive && !Paralyzed && !Exhausted) {
 			if (Detected)
 			{
@@ -37,6 +32,10 @@ public partial class DespondencyEnemySideView : Enemy
 				direction = direction.Normalized();
 				Energy -= Math.Abs(direction.X)*delta;
 				energybar.Value = Energy;
+				if (Energy <= 0) //enemy enters exhausted state when out of energy, and stops moving
+				{
+					Exhausted = true;
+				}
 			}else
 			{
 				if (ray_right.IsColliding())
